@@ -35,7 +35,7 @@ public class ProfesionalController {
 
     @DeleteMapping("/{id_user}")
     public void deleteProfesional(@PathVariable Long id) {
-        ProfesionalRepository.deleteById(id);
+        profesionalRepository.deleteById(id);
     }
 
 
