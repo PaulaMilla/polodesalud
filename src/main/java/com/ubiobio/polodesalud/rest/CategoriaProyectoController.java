@@ -32,6 +32,6 @@ public class CategoriaProyectoController {
 
     @DeleteMapping("/{id_categoriap}")
     public void eliminarCategoriaProyecto(@PathVariable int id_categoriap) {
-        categoriaProyectoRepository.deleteB
+        categoriaProyectoRepository.deleteById(id_categoriap);
     }
 }
