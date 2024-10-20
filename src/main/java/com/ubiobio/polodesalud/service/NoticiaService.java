@@ -1,0 +1,78 @@
+package com.ubiobio.polodesalud.service;
+
+import com.ubiobio.polodesalud.model.NoticiaDTO;
+import com.ubiobio.polodesalud.model.Noticia;
+import com.ubiobio.polodesalud.repository.NoticiaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class NoticiaService {
+
+    private final NoticiaRepository noticiaRepository;
+
+    @Autowired
+    public NoticiaService(NoticiaRepository noticiaRepository) {
+        this.noticiaRepository = noticiaRepository;
+    }
+
+    // Convertir entidad a DTO
+    private NoticiaDTO convertirADTO(Noticia noticia) {
+        return new NoticiaDTO(
+                noticia.getIdPublicacion(),
+                noticia.getTitulo(),
+                noticia.getContadorVisitas(),
+                noticia.getFcNoticias(),
+                noticia.getDescripcion(),
+                noticia.getEsBorrador(),
+                noticia.getEnlace(),
+                noticia.getDocumentoAdjunto(),
+                noticia.getIdCategorian(),
+                noticia.getIdUser()
+        );
+    }
+
+    // Convertir DTO a entidad
+    private Noticia convertirAEntidad(NoticiaDTO noticiaDTO) {
+        return new Noticia(
+                noticiaDTO.getTitulo(),
+                noticiaDTO.getContadorVisitas(),
+                noticiaDTO.getFcNoticias() != null ? noticiaDTO.getFcNoticias() : LocalDate.now(),  // Usamos la fecha actual si no se proporciona una
+                noticiaDTO.getDescripcion(),
+                noticiaDTO.getEsBorrador(),
+                noticiaDTO.getEnlace(),
+                noticiaDTO.getDocumentoAdjunto(),
+                noticiaDTO.getIdCategorian(),
+                noticiaDTO.getIdUser()
+        );
+    }
+
+    // Listar todas las noticias
+    public List<NoticiaDTO> listarTodas() {
+        List<Noticia> noticias = (List<Noticia>) noticiaRepository.findAll();
+        return noticias.stream().map(this::convertirADTO).collect(Collectors.toList());
+    }
+
+    // Agregar una nueva noticia
+    public NoticiaDTO agregarNoticia(NoticiaDTO noticiaDTO) {
+        Noticia noticia = convertirAEntidad(noticiaDTO);
+        Noticia noticiaGuardada = noticiaRepository.save(noticia);
+        return convertirADTO(noticiaGuardada);
+    }
+
+    // Buscar una noticia por su ID
+    public Optional<NoticiaDTO> buscarPorId(Integer id) {
+        Optional<Noticia> noticia = noticiaRepository.findById(id);
+        return noticia.map(this::convertirADTO);
+    }
+
+    // Eliminar una noticia por su ID
+    public void eliminarNoticia(Integer id) {
+        noticiaRepository.deleteById(id);
+    }
+}
