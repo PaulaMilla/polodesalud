@@ -9,12 +9,12 @@ public class ProfesionalDTO {
     private String fotoPerfil;
     private Integer nroTelefonico;
     private Integer idProfesional;
-    private Integer idCategoriac;
-    private Integer idUser;
+    CategoriaContacto categoriaP;
+    CreadorContenido creadorP;
 
     public ProfesionalDTO(){}
 
-    public ProfesionalDTO(String nombre, String apellido, String estudios, String correo, String institucion, String foto, Integer nro, Integer idProf, Integer idCat, Integer idUser){
+    public ProfesionalDTO(String nombre, String apellido, String estudios, String correo, String institucion, String foto, Integer nro, Integer idProf, CategoriaContacto categoriaP, CreadorContenido creadorP){
         this.nombre = nombre;
         this.apellido = apellido;
         this.estudios = estudios;
@@ -23,10 +23,8 @@ public class ProfesionalDTO {
         this.fotoPerfil = foto;
         this.nroTelefonico = nro;
         this.idProfesional = idProf;
-        this.idCategoriac = idCat;
-        this.idUser = idUser;
-
-
+        this.categoriaP = categoriaP;
+        this.creadorP = creadorP;
     }
 
     public String getNombre() {
@@ -93,20 +91,20 @@ public class ProfesionalDTO {
         this.idProfesional = idProfesional;
     }
 
-    public Integer getIdCategoriac() {
-        return idCategoriac;
+    public CategoriaContacto getCategoriaP() {
+        return categoriaP;
     }
 
-    public void setIdCategoriac(Integer idCategoriac) {
-        this.idCategoriac = idCategoriac;
+    public void setCategoriaP(CategoriaContacto categoriaP) {
+        this.categoriaP = categoriaP;
     }
 
-    public Integer getIdUser() {
-        return idUser;
+    public CreadorContenido getCreadorP() {
+        return creadorP;
     }
 
-    public void setIdUser(Integer idUser) {
-        this.idUser = idUser;
+    public void setCreadorP(CreadorContenido creadorP) {
+        this.creadorP = creadorP;
     }
 
 

@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 public class Profesional {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
-    private Long id_profesional;
+    private Integer id_profesional;
     private String nombre;
     private String apellido;
     private String estudios;
@@ -28,7 +28,7 @@ public class Profesional {
     public Profesional() {
     }
 
-    public Profesional(Long id_profesional, String nombre, String apellido, String estudios, String institucion_trabajo, String foto_perfil, String correo, Integer nro_telefonico, CreadorContenido creadorProf, CategoriaContacto categoriaprof) {
+    public Profesional(Integer id_profesional, String nombre, String apellido, String estudios, String institucion_trabajo, String foto_perfil, String correo, Integer nro_telefonico, CreadorContenido creadorProf, CategoriaContacto categoriaprof) {
         this.id_profesional = id_profesional;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -37,11 +37,11 @@ public class Profesional {
         this.foto_perfil = foto_perfil;
         this.correo = correo;
         this.nro_telefonico = nro_telefonico;
-        this.creadorProf = creadorProf;
         this.categoriaprof = categoriaprof;
+        this.creadorProf = creadorProf;
     }
 
-    public Long getId_profesional() {
+    public Integer getId_profesional() {
         return id_profesional;
     }
 

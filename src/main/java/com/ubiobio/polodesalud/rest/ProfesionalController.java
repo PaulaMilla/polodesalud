@@ -1,41 +1,47 @@
 package com.ubiobio.polodesalud.rest;
 
-import com.ubiobio.polodesalud.model.Profesional;
-import com.ubiobio.polodesalud.repository.ProfesionalRepository;
+import com.ubiobio.polodesalud.model.ProfesionalDTO;
+import com.ubiobio.polodesalud.service.ProfesionalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/profesional")
 public class ProfesionalController {
 
-    private final ProfesionalRepository profesionalRepository;
+    private final ProfesionalService profesionalService;
 
     @Autowired
-    public ProfesionalController(ProfesionalRepository profesionalRepository) {
-        this.profesionalRepository = profesionalRepository;
+    public ProfesionalController(ProfesionalService profesionalService) {
+        this.profesionalService = profesionalService;
     }
 
+    // Listar todos los profesionales
     @GetMapping
-    public List<Profesional> listar() {
-        return (List<Profesional>) profesionalRepository.findAll();
+    public List<ProfesionalDTO> listar() {
+        return profesionalService.listarTodas();
     }
 
+    // Agregar un nuevo profesional
     @PostMapping
-    public Profesional agregarProfesional(@RequestBody Profesional profesional) {
-        return profesionalRepository.save(profesional);
+    public ProfesionalDTO agregarNoticia(@RequestBody ProfesionalDTO profesionalDTO) {
+        return profesionalService.agregarProfesional(profesionalDTO);
     }
 
-    @GetMapping("/{id_user}")
-    public Profesional buscarProfesionalPorId(@PathVariable Long id) {
-        return profesionalRepository.findById(id).get();
+    // Buscar un profesional por su ID
+    @GetMapping("/{id}")
+    public ProfesionalDTO buscarProfesionalPorId(@PathVariable Integer id) {
+        Optional<ProfesionalDTO> profesionalDTO = profesionalService.buscarPorId(id);
+        return profesionalDTO.orElse(null);
     }
 
-    @DeleteMapping("/{id_user}")
-    public void deleteProfesional(@PathVariable Long id) {
-        profesionalRepository.deleteById(id);
+    // Eliminar un profesional por su ID
+    @DeleteMapping("/{id}")
+    public void eliminarProfesional(@PathVariable Integer id) {
+        profesionalService.eliminarNoticia(id);
     }
 
 
