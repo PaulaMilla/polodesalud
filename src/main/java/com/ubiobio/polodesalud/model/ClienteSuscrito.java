@@ -12,7 +12,7 @@ import java.util.List;
 public class ClienteSuscrito {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
-    private Long id;
+    private Integer id_user;
     private String nombre;
     private String apellido;
     private String correo;
@@ -30,15 +30,15 @@ public class ClienteSuscrito {
     public String toString() {
         return String.format(
                 "Customer[id=%d, firstName='%s']",
-                id, nombre);
+                id_user, nombre);
     }
 
     public String getFirstName() {
         return nombre;
     }
 
-    public Long getId() {
-        return id;
+    public Integer getId() {
+        return id_user;
     }
 
 

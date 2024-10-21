@@ -1,26 +1,26 @@
 package com.ubiobio.polodesalud.model;
 
 public class ClienteSuscritoDTO {
-    private Long id;
+    private Integer id_user;
     private String nombre;
     private String apellido;
     private String correo;
 
     public ClienteSuscritoDTO() {}
 
-    public ClienteSuscritoDTO(Long id, String nombre, String apellido, String correo) {
-        this.id = id;
+    public ClienteSuscritoDTO(Integer id, String nombre, String apellido, String correo) {
+        this.id_user = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.correo = correo;
     }
 
-    public Long getId() {
-        return id;
+    public Integer getId() {
+        return id_user;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setId(Integer id) {
+        this.id_user = id;
     }
 
     public String getNombre() {
