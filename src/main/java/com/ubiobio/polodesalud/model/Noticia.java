@@ -1,5 +1,5 @@
 package com.ubiobio.polodesalud.model;
-import com.ubiobio.polodesalud.model.CategoriaNoticias;
+
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -17,24 +17,21 @@ public class Noticia {
 
     @Column(length = 5000)
     private String descripcion;
-
+    private int IdUser;
     private String esBorrador;
     private String enlace;
     private String documentoAdjunto;
 
-    private Integer idCategorian;
-    private Integer idUser;
-
     // Relación muchos a uno con CategoriaNoticias
     @ManyToOne
-    @JoinColumn(name = "id_categorian")
+    @JoinColumn(name = "id_categorian") // Aquí se refiere a la columna en CategoriaNoticias
     private CategoriaNoticias categoria;
 
     // Constructor vacío
     public Noticia() {}
 
     // Constructor con parámetros
-    public Noticia(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, Integer idCategorian, Integer idUser) {
+    public Noticia(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CategoriaNoticias categoria, Integer IdUser) {
         this.titulo = titulo;
         this.contadorVisitas = contadorVisitas;
         this.fcNoticias = fcNoticias;
@@ -42,8 +39,8 @@ public class Noticia {
         this.esBorrador = esBorrador;
         this.enlace = enlace;
         this.documentoAdjunto = documentoAdjunto;
-        this.idCategorian = idCategorian;
-        this.idUser = idUser;
+        this.categoria = categoria; // Cambiado para recibir el objeto CategoriaNoticias
+        this.IdUser = IdUser;
     }
 
     // Getters y setters
@@ -111,19 +108,19 @@ public class Noticia {
         this.documentoAdjunto = documentoAdjunto;
     }
 
-    public Integer getIdCategorian() {
-        return idCategorian;
+    public CategoriaNoticias getCategoria() {
+        return categoria;
     }
 
-    public void setIdCategorian(Integer idCategorian) {
-        this.idCategorian = idCategorian;
+    public void setCategoria(CategoriaNoticias categoria) {
+        this.categoria = categoria;
     }
 
-    public Integer getIdUser() {
-        return idUser;
+    public int getIdUser() {
+        return IdUser;
     }
 
-    public void setIdUser(Integer idUser) {
-        this.idUser = idUser;
+    public void setIdUser(int idUser) {
+        IdUser = idUser;
     }
 }

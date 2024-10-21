@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@Table(name = "categoria_proyecto")
 public class CategoriaNoticias {
 
     @Id

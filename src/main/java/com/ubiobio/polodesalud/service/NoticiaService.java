@@ -32,8 +32,8 @@ public class NoticiaService {
                 noticia.getEsBorrador(),
                 noticia.getEnlace(),
                 noticia.getDocumentoAdjunto(),
-                noticia.getIdCategorian(),
-                noticia.getIdUser()
+                noticia.getIdUser(),
+                noticia.getCategoria()
         );
     }
 
@@ -47,7 +47,7 @@ public class NoticiaService {
                 noticiaDTO.getEsBorrador(),
                 noticiaDTO.getEnlace(),
                 noticiaDTO.getDocumentoAdjunto(),
-                noticiaDTO.getIdCategorian(),
+                noticiaDTO.getCategoria(),
                 noticiaDTO.getIdUser()
         );
     }

@@ -50,4 +50,3 @@ public class CategoriaNoticiasController {
         categoriaNoticiasRepository.deleteById(id_categorian);
     }
 }
-

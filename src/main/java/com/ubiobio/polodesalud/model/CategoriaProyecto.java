@@ -1,34 +1,34 @@
 package com.ubiobio.polodesalud.model;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "categoria_proyecto")
 public class CategoriaProyecto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id_categoriap;
+    private Integer id_categoriap;
+
     private String nombre;
     private String descripcion;
 
-
+    // Constructor vacío
     public CategoriaProyecto() {}
 
-
+    // Constructor con parámetros
     public CategoriaProyecto(String nombre, String descripcion) {
         this.nombre = nombre;
         this.descripcion = descripcion;
     }
 
-
-    public int getIdCategoriap() {
+    // Getters y setters
+    public Integer getId() {
         return id_categoriap;
     }
 
-    public void setIdCategoriap(int id_categoriap) {
-        this.id_categoriap = id_categoriap;
+    public void setId(Integer id) {
+        this.id_categoriap = id;
     }
 
     public String getNombre() {
