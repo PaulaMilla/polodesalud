@@ -1,9 +1,6 @@
 package com.ubiobio.polodesalud.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Profesional {
@@ -17,13 +14,21 @@ public class Profesional {
     private String foto_perfil;
     private String correo;
     private Integer nro_telefonico;
-    private Integer id_categoriac;
-    private Integer id_user;
+
+    // Relación muchos a uno con CreadorContenido
+    @ManyToOne
+    @JoinColumn(name = "id_user") // Aquí se refiere a la columna en CreadorContenido
+    private CreadorContenido creadorProf;
+
+    // Relación muchos a uno con CategoriaNoticias
+    @ManyToOne
+    @JoinColumn(name = "id_categoriac") // Aquí se refiere a la columna en CategoriaNoticias
+    private CategoriaContacto categoriaprof;
 
     public Profesional() {
     }
 
-    public Profesional(Long id_profesional, String nombre, String apellido, String estudios, String institucion_trabajo, String foto_perfil, String correo, Integer nro_telefonico, Integer id_categoriac, Integer id_user) {
+    public Profesional(Long id_profesional, String nombre, String apellido, String estudios, String institucion_trabajo, String foto_perfil, String correo, Integer nro_telefonico, CreadorContenido creadorProf, CategoriaContacto categoriaprof) {
         this.id_profesional = id_profesional;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -32,8 +37,8 @@ public class Profesional {
         this.foto_perfil = foto_perfil;
         this.correo = correo;
         this.nro_telefonico = nro_telefonico;
-        this.id_categoriac = id_categoriac;
-        this.id_user = id_user;
+        this.creadorProf = creadorProf;
+        this.categoriaprof = categoriaprof;
     }
 
     public Long getId_profesional() {
@@ -96,19 +101,19 @@ public class Profesional {
         this.nro_telefonico = nro_telefonico;
     }
 
-    public Integer getId_categoriac() {
-        return id_categoriac;
+    public CategoriaContacto getCategoriaprof() {
+        return categoriaprof;
     }
 
-    public void setId_categoriac(Integer id_categoriac) {
-        this.id_categoriac = id_categoriac;
+    public void setCategoriaprof(CategoriaContacto categoriaprof) {
+        this.categoriaprof = categoriaprof;
     }
 
-    public Integer getId_user() {
-        return id_user;
+    public CreadorContenido getCreadorProf() {
+        return creadorProf;
     }
 
-    public void setId_user(Integer id_user) {
-        this.id_user = id_user;
+    public void setCreadorProf(CreadorContenido creadorProf) {
+        this.creadorProf = creadorProf;
     }
 }

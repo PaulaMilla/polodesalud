@@ -25,6 +25,10 @@ public class CreadorContenido {
     @OneToMany(mappedBy = "creadorN", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Noticia> noticias;
 
+    // Relación uno a muchos con Noticias
+    @OneToMany(mappedBy = "creadorProf", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Profesional> profesionales;
+
 
     public CreadorContenido(Integer id_user, String nombre, String apellido, String correo, String contrasena) {
         this.id_user = id_user;
