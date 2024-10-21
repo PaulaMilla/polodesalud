@@ -1,11 +1,6 @@
 package com.ubiobio.polodesalud.model;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Column;
-
+import com.ubiobio.polodesalud.model.CategoriaNoticias;
+import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
@@ -29,6 +24,11 @@ public class Noticia {
 
     private Integer idCategorian;
     private Integer idUser;
+
+    // Relación muchos a uno con CategoriaNoticias
+    @ManyToOne
+    @JoinColumn(name = "id_categorian")
+    private CategoriaNoticias categoria;
 
     // Constructor vacío
     public Noticia() {}
