@@ -9,9 +9,13 @@ import java.util.List;
 public class ClienteSuscrito {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
+    @Column(name = "id_user")
     private Integer id_user;
+    @Column(name = "nombre")
     private String nombre;
+    @Column(name = "apellido")
     private String apellido;
+    @Column(name = "correo")
     private String correo;
 
 
