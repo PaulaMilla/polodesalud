@@ -2,6 +2,7 @@ package com.ubiobio.polodesalud.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 public class Noticia {
@@ -17,7 +18,6 @@ public class Noticia {
 
     @Column(length = 5000)
     private String descripcion;
-    private int IdUser;
     private String esBorrador;
     private String enlace;
     private String documentoAdjunto;
@@ -27,11 +27,17 @@ public class Noticia {
     @JoinColumn(name = "id_categorian") // Aquí se refiere a la columna en CategoriaNoticias
     private CategoriaNoticias categoria;
 
+
+    // Relación muchos a uno con CreadorContenido
+    @ManyToOne
+    @JoinColumn(name = "id_user") // Aquí se refiere a la columna en CreadorContenido
+    private CreadorContenido creadorN;
+
     // Constructor vacío
     public Noticia() {}
 
     // Constructor con parámetros
-    public Noticia(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CategoriaNoticias categoria, Integer IdUser) {
+    public Noticia(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CategoriaNoticias categoria, CreadorContenido creadorN) {
         this.titulo = titulo;
         this.contadorVisitas = contadorVisitas;
         this.fcNoticias = fcNoticias;
@@ -40,7 +46,7 @@ public class Noticia {
         this.enlace = enlace;
         this.documentoAdjunto = documentoAdjunto;
         this.categoria = categoria; // Cambiado para recibir el objeto CategoriaNoticias
-        this.IdUser = IdUser;
+        this.creadorN = creadorN;
     }
 
     // Getters y setters
@@ -116,11 +122,11 @@ public class Noticia {
         this.categoria = categoria;
     }
 
-    public int getIdUser() {
-        return IdUser;
+    public CreadorContenido getCreadorN() {
+        return creadorN;
     }
 
-    public void setIdUser(int idUser) {
-        IdUser = idUser;
+    public void setCreadorN(CreadorContenido creadorN) {
+        this.creadorN = creadorN;
     }
 }

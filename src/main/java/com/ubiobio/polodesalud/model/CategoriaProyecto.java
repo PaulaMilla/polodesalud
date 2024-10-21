@@ -2,6 +2,8 @@ package com.ubiobio.polodesalud.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "categoria_proyecto")
 public class CategoriaProyecto {
@@ -12,6 +14,11 @@ public class CategoriaProyecto {
 
     private String nombre;
     private String descripcion;
+
+    // Relación uno a muchos con Proyectos
+    @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Proyecto> proyectos;
+
 
     // Constructor vacío
     public CategoriaProyecto() {}
@@ -46,4 +53,13 @@ public class CategoriaProyecto {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+
+    public List<Proyecto> getProyectos() {
+        return proyectos;
+    }
+
+    public void setProyectos(List<Proyecto> proyectos) {
+        this.proyectos = proyectos;
+    }
+
 }

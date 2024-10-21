@@ -32,7 +32,7 @@ public class NoticiaService {
                 noticia.getEsBorrador(),
                 noticia.getEnlace(),
                 noticia.getDocumentoAdjunto(),
-                noticia.getIdUser(),
+                noticia.getCreadorN(),
                 noticia.getCategoria()
         );
     }
@@ -48,7 +48,7 @@ public class NoticiaService {
                 noticiaDTO.getEnlace(),
                 noticiaDTO.getDocumentoAdjunto(),
                 noticiaDTO.getCategoria(),
-                noticiaDTO.getIdUser()
+                noticiaDTO.getCreadorN()
         );
     }
 

@@ -1,8 +1,5 @@
 package com.ubiobio.polodesalud.model;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Proyecto {
@@ -13,24 +10,30 @@ public class Proyecto {
     private String fc_proyecto;
     private String descripcion;
     private String titulo;
-    private int id_creador;
     private String esborrador;
     private String documento_adjunto;
-    private int id_categoriap;
-    private int id_user;
 
     public Proyecto() {}
 
-    public Proyecto(String estado, String fc_proyecto, String descripcion, String titulo, int id_creador, String esborrador, String documento_adjunto, int id_categoriap, int id_user) {
+    // Relación muchos a uno con CategoriaProyecto
+    @ManyToOne
+    @JoinColumn(name = "id_categoriap") // Aquí se refiere a la columna en CategoriaProyecto
+    private CategoriaProyecto categoria;
+
+    // Relación muchos a uno con CreadorContenido
+    @ManyToOne
+    @JoinColumn(name = "id_user") // Aquí se refiere a la columna en CreadorContenido
+    private CreadorContenido creadorP;
+
+    public Proyecto(String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria,CreadorContenido creadorP) {
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
         this.descripcion = descripcion;
         this.titulo = titulo;
-        this.id_creador = id_creador;
         this.esborrador = esborrador;
         this.documento_adjunto = documento_adjunto;
-        this.id_categoriap = id_categoriap;
-        this.id_user = id_user;
+        this.categoria = categoria;
+        this.creadorP = creadorP;
     }
 
     // Getters and Setters
@@ -75,12 +78,8 @@ public class Proyecto {
         this.titulo = titulo;
     }
 
-    public int getId_creador() {
-        return id_creador;
-    }
-
-    public void setId_creador(int id_creador) {
-        this.id_creador = id_creador;
+    public CreadorContenido getCreadorP() {
+        return creadorP;
     }
 
     public String getEsborrador() {
@@ -99,20 +98,12 @@ public class Proyecto {
         this.documento_adjunto = documento_adjunto;
     }
 
-    public int getId_categoriap() {
-        return id_categoriap;
+    public CategoriaProyecto getCategoria() {
+        return categoria;
     }
 
-    public void setId_categoriap(int id_categoriap) {
-        this.id_categoriap = id_categoriap;
-    }
-
-    public int getId_user() {
-        return id_user;
-    }
-
-    public void setId_user(int id_user) {
-        this.id_user = id_user;
+    public void setCategoria(CategoriaProyecto categoria) {
+        this.categoria = categoria;
     }
 
 }

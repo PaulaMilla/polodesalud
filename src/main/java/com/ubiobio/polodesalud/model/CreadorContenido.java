@@ -1,15 +1,14 @@
 package com.ubiobio.polodesalud.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 public class CreadorContenido {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
-    private Long id_user;
+    private Integer id_user;
     private String nombre;
     private String apellido;
     private String correo;
@@ -18,7 +17,16 @@ public class CreadorContenido {
     public CreadorContenido() {
     }
 
-    public CreadorContenido(Long id_user, String nombre, String apellido, String correo, String contrasena) {
+    // Relación uno a muchos con Proyectos
+    @OneToMany(mappedBy = "creadorP", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Proyecto> proyectos;
+
+    // Relación uno a muchos con Noticias
+    @OneToMany(mappedBy = "creadorN", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Noticia> noticias;
+
+
+    public CreadorContenido(Integer id_user, String nombre, String apellido, String correo, String contrasena) {
         this.id_user = id_user;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -26,7 +34,7 @@ public class CreadorContenido {
         this.contrasena = contrasena;
     }
 
-    public Long getId_user() {
+    public Integer getId_user() {
         return id_user;
     }
 
@@ -46,7 +54,7 @@ public class CreadorContenido {
         return contrasena;
     }
 
-    public void setId_user(Long id_user) {
+    public void setId_user(Integer id_user) {
         this.id_user = id_user;
     }
 
