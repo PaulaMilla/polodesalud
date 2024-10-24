@@ -4,25 +4,27 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "categoria_noticias")
-public class CategoriaNoticias {
+@Table(name = "categoria_noticia")
+public class CategoriaNoticia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id_categorian")
     private int id_categorian;
-
+    @Column(name = "nombre")
     private String nombre;
+    @Column (name ="descripcion")
     private String descripcion;
 
     // Relación uno a muchos con Noticias
-    @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "categorian", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Noticia> noticias;
 
     // Constructor vacío
-    public CategoriaNoticias() {}
+    public CategoriaNoticia() {}
 
     // Constructor con parámetros
-    public CategoriaNoticias(String nombre, String descripcion) {
+    public CategoriaNoticia(String nombre, String descripcion) {
         this.nombre = nombre;
         this.descripcion = descripcion;
     }

@@ -6,24 +6,32 @@ import jakarta.persistence.*;
 public class Profesional {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
+    @Column(name = "id_profesional")
     private Integer id_profesional;
+    @Column(name = "nombre")
     private String nombre;
+    @Column(name = "apellido")
     private String apellido;
+    @Column(name = "estudios")
     private String estudios;
+    @Column(name = "institucion_trabajo")
     private String institucion_trabajo;
+    @Column(name = "foto_perfil")
     private String foto_perfil;
+    @Column(name = "correo")
     private String correo;
+    @Column(name = "nro_telefonico")
     private Integer nro_telefonico;
+
+    // Relación muchos a uno con CategoriaContacto
+    @ManyToOne
+    @JoinColumn(name = "id_categoriac") // Aquí se refiere a la columna en CategoriaContacto
+    private CategoriaContacto categoriaprof;
 
     // Relación muchos a uno con CreadorContenido
     @ManyToOne
-    @JoinColumn(name = "id_user") // Aquí se refiere a la columna en CreadorContenido
+    @JoinColumn(name = "id_creador") // Aquí se refiere a la columna en CreadorContenido
     private CreadorContenido creadorProf;
-
-    // Relación muchos a uno con CategoriaNoticias
-    @ManyToOne
-    @JoinColumn(name = "id_categoriac") // Aquí se refiere a la columna en CategoriaNoticias
-    private CategoriaContacto categoriaprof;
 
     public Profesional() {
     }

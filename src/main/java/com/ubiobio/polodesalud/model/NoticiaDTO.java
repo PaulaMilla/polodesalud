@@ -12,13 +12,13 @@ public class NoticiaDTO {
     private String enlace;
     private String documentoAdjunto;
     private CreadorContenido creadorN;
-    private CategoriaNoticias categoria; // Campo agregado para la categoría
+    private CategoriaNoticia categoria; // Campo agregado para la categoría
 
     // Constructor vacío
     public NoticiaDTO() {}
 
     // Constructor con parámetros
-    public NoticiaDTO(Integer idPublicacion, String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CreadorContenido creadorN, CategoriaNoticias categoria) {
+    public NoticiaDTO(Integer idPublicacion, String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CreadorContenido creadorN, CategoriaNoticia categoria) {
         this.idPublicacion = idPublicacion;
         this.titulo = titulo;
         this.contadorVisitas = contadorVisitas;
@@ -104,11 +104,11 @@ public class NoticiaDTO {
         this.creadorN = creadorN;
     }
 
-    public CategoriaNoticias getCategoria() {
+    public CategoriaNoticia getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(CategoriaNoticias categoria) {
+    public void setCategoria(CategoriaNoticia categoria) {
         this.categoria = categoria;
     }
 }

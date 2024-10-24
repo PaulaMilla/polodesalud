@@ -1,8 +1,5 @@
 package com.ubiobio.polodesalud.model;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 
 import java.util.Date;
 
@@ -10,8 +7,9 @@ import java.util.Date;
 public class Recibe {
 
     @EmbeddedId
-    private ClienteNoticiaId id; // Clave compuesta
 
+    private ClienteNoticiaId id; // Clave compuesta
+    @Column(name = "fecha_recibo")
     private Date fecha_recibo;
 
 

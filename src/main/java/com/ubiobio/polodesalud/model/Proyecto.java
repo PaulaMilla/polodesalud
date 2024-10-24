@@ -5,12 +5,19 @@ import jakarta.persistence.*;
 public class Proyecto {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
+    @Column(name = "id_proyecto")
     private Long id_proyecto;
+    @Column(name = "estado")
     private String estado;
+    @Column(name = "fc_proyecto")
     private String fc_proyecto;
+    @Column(name = "descripcion")
     private String descripcion;
+    @Column(name = "titulo")
     private String titulo;
+    @Column(name = "esborrador")
     private String esborrador;
+    @Column(name = "documento_adjunto")
     private String documento_adjunto;
 
     public Proyecto() {}
@@ -22,7 +29,7 @@ public class Proyecto {
 
     // Relación muchos a uno con CreadorContenido
     @ManyToOne
-    @JoinColumn(name = "id_user") // Aquí se refiere a la columna en CreadorContenido
+    @JoinColumn(name = "id_creador") // Aquí se refiere a la columna en CreadorContenido
     private CreadorContenido creadorP;
 
     public Proyecto(String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria,CreadorContenido creadorP) {

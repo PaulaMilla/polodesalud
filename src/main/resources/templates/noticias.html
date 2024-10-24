@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Noticias</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<h1>Lista de Noticias</h1>
+<ul>
+    <li th:each="noticia : ${noticias}">
+        <h2 th:text="${noticia.titulo}">Título</h2>
+        <p th:text="${noticia.descripcion}">Descripción</p>
+        <p th:text="${noticia.fcNoticias}">Fecha de Creación</p>
+    </li>
+</ul>
+</body>
+</html>

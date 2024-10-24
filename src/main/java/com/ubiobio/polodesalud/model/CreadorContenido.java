@@ -8,11 +8,17 @@ import java.util.List;
 public class CreadorContenido {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
+    @Column(name = "id_creador")
     private Integer id_user;
+    @Column(name = "nombre")
     private String nombre;
-    private String apellido;
-    private String correo;
+    @Column(name = "contraseña")
     private String contrasena;
+    @Column(name = "apellido")
+    private String apellido;
+    @Column(name = "correo")
+    private String correo;
+
 
     public CreadorContenido() {
     }

@@ -10,9 +10,11 @@ public class CategoriaProyecto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id_categoriap")
     private Integer id_categoriap;
-
+    @Column(name ="nombre")
     private String nombre;
+    @Column(name = "descripcion")
     private String descripcion;
 
     // Relación uno a muchos con Proyectos

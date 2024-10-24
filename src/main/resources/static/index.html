@@ -2,80 +2,46 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aumentar o reducir el tamaño de la fuente</title>
-    <style>
-        html {
-            font-size: 100%;
-        }
-        body {
-            font-size: 1rem;
-        }
-        h1 {
-            font-size: 1.5rem;
-        }
-        li {
-            font-size: 0.9rem;
-        }
-        .f0 {
-            font-size: 0.8rem;
-        }
-        .f1 {
-            font-size: 0.9rem;
-        }
-        .f2 {
-            font-size: 1rem;
-        }
-        .f3 {
-            font-size: 1.1rem;
-        }
-        .f4 {
-            font-size: 1.2rem;
-        }
-        .f5 {
-            font-size: 1.3rem;
-        }
-        .f6 {
-            font-size: 1.4rem;
-        }
-    </style>
+    <title>Noticias</title>
 </head>
 <body>
-<h1>Ejemplo de cambio de fuente</h1>
-<p>Esta página puede cambiar el tamaño de la letra, aumentar o disminuir.</p>
-<p>Necesitas saber:</p>
-<ul>
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>Javascript</li>
-</ul>
-<p>
-    <button id="aumentar">Aumentar</button>
-    <button id="disminuir">Disminuir</button>
-</p>
+<h1>Noticias</h1>
+<div id="noticia-container"></div>
 <script>
-    var classes = ["f0", "f1", "f2", "f3", "f4"];
-    var classIndex = 2;
-    document.getElementById('aumentar').addEventListener('click', function() {
-        let previousClass = classIndex;
-        classIndex++;
-        classIndex = (classIndex == classes.length) ? classes.length - 1 : classIndex;
-        changeClass(previousClass, classIndex);
-    });
-    document.getElementById('disminuir').addEventListener('click', function () {
-        let previousClass = classIndex;
-        classIndex--;
-        classIndex = (classIndex < 0) ? 0 : classIndex;
-        changeClass(previousClass, classIndex);
-    });
-    function changeClass(previous, next) {
-        if(previous != next) {
-            var htmlElement = document.querySelector('html')
-            htmlElement.classList.remove(classes[previous]);
-            htmlElement.classList.add(classes[next]);
-        }
+    // Función para cargar noticias
+    async function cargarNoticias() {
+        const response = await fetch('/noticia'); // Ajusta la URL según tu endpoint
+        const noticias = await response.json();
+
+        const container = document.getElementById('noticia-container');
+        container.innerHTML = ''; // Limpiar el contenedor
+
+        noticias.forEach(noticia => {
+            const noticiaDiv = document.createElement('div');
+            noticiaDiv.innerHTML = `
+                    <h2>${noticia.titulo}</h2>
+                    <p>${noticia.descripcion}</p>
+                `;
+            container.appendChild(noticiaDiv);
+        });
     }
+
+    // Cargar noticias al iniciar
+    cargarNoticias();
 </script>
+
+<button id="ver-noticias-btn">Ver Noticias</button>
+<button id="otra-vista-btn">Otra Vista</button>
+
+<div id="contenido-principal"></div>
+
+    <script>
+        document.getElementById('ver-noticia-btn').addEventListener('click', cargarNoticias);
+
+        document.getElementById('otra-vista-btn').addEventListener('click', function() {
+            document.getElementById('contenido-principal').innerHTML = '<h2>Otra Vista</h2><p>Contenido de otra vista aquí.</p>';
+        });
+    </script>
 </body>
 </html>

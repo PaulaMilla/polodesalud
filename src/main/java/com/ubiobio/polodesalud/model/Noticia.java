@@ -2,42 +2,45 @@ package com.ubiobio.polodesalud.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
-import java.util.List;
 
 @Entity
 public class Noticia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_publicacion")
     private Integer idPublicacion;
-
+    @Column(name = "titulo")
     private String titulo;
+    @Column(name = "contador_visitas")
     private Integer contadorVisitas;
-
+    @Column(name = "fc_noticias")
     private LocalDate fcNoticias;  // Fecha de creación de la noticia
-
-    @Column(length = 5000)
+    @Column(name = "descripcion", length = 5000)
     private String descripcion;
+    @Column(name = "es_borrador")
     private String esBorrador;
+    @Column(name = "enlace")
     private String enlace;
+    @Column(name = "documento_adjunto")
     private String documentoAdjunto;
 
     // Relación muchos a uno con CategoriaNoticias
     @ManyToOne
     @JoinColumn(name = "id_categorian") // Aquí se refiere a la columna en CategoriaNoticias
-    private CategoriaNoticias categoria;
+    private CategoriaNoticia categorian;
 
 
     // Relación muchos a uno con CreadorContenido
     @ManyToOne
-    @JoinColumn(name = "id_user") // Aquí se refiere a la columna en CreadorContenido
+    @JoinColumn(name = "id_creador") // Aquí se refiere a la columna en CreadorContenido
     private CreadorContenido creadorN;
 
     // Constructor vacío
     public Noticia() {}
 
     // Constructor con parámetros
-    public Noticia(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CategoriaNoticias categoria, CreadorContenido creadorN) {
+    public Noticia(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CategoriaNoticia categoria, CreadorContenido creadorN) {
         this.titulo = titulo;
         this.contadorVisitas = contadorVisitas;
         this.fcNoticias = fcNoticias;
@@ -45,7 +48,7 @@ public class Noticia {
         this.esBorrador = esBorrador;
         this.enlace = enlace;
         this.documentoAdjunto = documentoAdjunto;
-        this.categoria = categoria; // Cambiado para recibir el objeto CategoriaNoticias
+        this.categorian = categoria; // Cambiado para recibir el objeto CategoriaNoticias
         this.creadorN = creadorN;
     }
 
@@ -114,12 +117,12 @@ public class Noticia {
         this.documentoAdjunto = documentoAdjunto;
     }
 
-    public CategoriaNoticias getCategoria() {
-        return categoria;
+    public CategoriaNoticia getCategoria() {
+        return categorian;
     }
 
-    public void setCategoria(CategoriaNoticias categoria) {
-        this.categoria = categoria;
+    public void setCategoria(CategoriaNoticia categoria) {
+        this.categorian = categoria;
     }
 
     public CreadorContenido getCreadorN() {

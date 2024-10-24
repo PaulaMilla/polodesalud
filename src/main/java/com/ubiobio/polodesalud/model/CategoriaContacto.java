@@ -10,10 +10,13 @@ public class CategoriaContacto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id_categoriac")
     private Integer id_categoriac;
-
-    private String nombre;
+    @Column(name = "descripcion")
     private String descripcion;
+    @Column(name = "nombre")
+    private String nombre;
+
 
     // Relación uno a muchos con Proyectos
     @OneToMany(mappedBy = "categoriaprof", cascade = CascadeType.ALL, orphanRemoval = true)

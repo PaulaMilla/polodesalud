@@ -9,7 +9,7 @@ import java.util.List;
 public class ClienteSuscrito {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
-    @Column(name = "id_user")
+    @Column(name = "id_cliente")
     private Integer id_user;
     @Column(name = "nombre")
     private String nombre;
@@ -17,7 +17,6 @@ public class ClienteSuscrito {
     private String apellido;
     @Column(name = "correo")
     private String correo;
-
 
     public ClienteSuscrito() {}
 
