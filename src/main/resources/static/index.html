@@ -3,45 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noticias</title>
+    <title>Polo de Salud</title>
 </head>
 <body>
 <h1>Noticias</h1>
-<div id="noticia-container"></div>
-<script>
-    // Función para cargar noticias
-    async function cargarNoticias() {
-        const response = await fetch('/noticia'); // Ajusta la URL según tu endpoint
-        const noticias = await response.json();
+<a href="/noticia">Ir a noticias</a>
+<h1>Carreras</h1>
+<a href="/carreras">Ir a carreras</a>
+</body>
+<h1>Proyectos</h1>
+<a href="/proyecto">Ir a proyectos</a>
+<h1>Contacto</h1>
+<a href="/contacto">Ir a contactos</a>
+<h1>Acerca de nosotros</h1>
+<a href="/about-us">Acerca de nosotros</a>
 
-        const container = document.getElementById('noticia-container');
-        container.innerHTML = ''; // Limpiar el contenedor
-
-        noticias.forEach(noticia => {
-            const noticiaDiv = document.createElement('div');
-            noticiaDiv.innerHTML = `
-                    <h2>${noticia.titulo}</h2>
-                    <p>${noticia.descripcion}</p>
-                `;
-            container.appendChild(noticiaDiv);
-        });
-    }
-
-    // Cargar noticias al iniciar
-    cargarNoticias();
-</script>
-
-<button id="ver-noticias-btn">Ver Noticias</button>
-<button id="otra-vista-btn">Otra Vista</button>
-
-<div id="contenido-principal"></div>
-
-    <script>
-        document.getElementById('ver-noticia-btn').addEventListener('click', cargarNoticias);
-
-        document.getElementById('otra-vista-btn').addEventListener('click', function() {
-            document.getElementById('contenido-principal').innerHTML = '<h2>Otra Vista</h2><p>Contenido de otra vista aquí.</p>';
-        });
-    </script>
 </body>
 </html>

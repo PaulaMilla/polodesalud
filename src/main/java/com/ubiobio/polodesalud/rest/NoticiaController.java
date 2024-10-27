@@ -19,12 +19,6 @@ public class NoticiaController {
         this.noticiaService = noticiaService;
     }
 
-    // Listar todas las noticias
-    @GetMapping
-    public List<NoticiaDTO> listar() {
-        return noticiaService.listarTodas();
-    }
-
     // Agregar una nueva noticia
     @PostMapping
     public NoticiaDTO agregarNoticia(@RequestBody NoticiaDTO noticiaDTO) {

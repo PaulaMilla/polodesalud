@@ -16,11 +16,6 @@ public class ProyectoController {
         this.proyectoRepository = proyectoRepository;
     }
 
-    @GetMapping
-    public List<Proyecto> listar() {
-        return (List<Proyecto>) proyectoRepository.findAll();
-    }
-
     @PostMapping
     public Proyecto agregarProyecto(@RequestBody Proyecto proyecto) {
         return proyectoRepository.save(proyecto);

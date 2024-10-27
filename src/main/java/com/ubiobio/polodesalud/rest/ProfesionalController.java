@@ -19,11 +19,6 @@ public class ProfesionalController {
         this.profesionalService = profesionalService;
     }
 
-    // Listar todos los profesionales
-    @GetMapping
-    public List<ProfesionalDTO> listar() {
-        return profesionalService.listarTodas();
-    }
 
     // Agregar un nuevo profesional
     @PostMapping
