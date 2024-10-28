@@ -1,0 +1,91 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #FFFFFF;
+}
+.carousel-caption h5, /* Selecciona el título */
+.carousel-caption p {  /* Selecciona la descripción */
+    color: white;      /* Cambia el color del texto a blanco */
+}
+.titulo {
+    text-align: center;
+    font-size: 40px;
+    margin: 50px;
+}
+
+.carousel-container {
+
+    max-width: 800px; /* Cambia este valor para ajustar el tamaño */
+    margin: 20px auto; /* Centra el carrusel y da un margen superior e inferior */
+}
+
+.carousel-inner {
+
+    width: 600px;
+    height: auto;
+    margin: 50px auto 0;
+    overflow: hidden;
+}
+
+.slider-inner ul {
+    display: flex;
+    padding: 0;
+    width: 400%;
+    animation: slide 20s infinite alternate ease-in-out;
+}
+
+.slider-inner li {
+    width: 100%;
+    list-style: none;
+    position: relative;
+}
+
+.texto {
+    position: absolute;
+    text-align: center;
+    padding: 0 250px;
+    top: 250px;
+    color: white;
+}
+
+.texto h2 {
+    font-size: 45px;
+    margin-bottom: 35px;
+}
+
+.slider-inner img {
+    width: 100%;
+}
+@keyframes slide {
+    0% { margin-left: 0; }
+    20% { margin-left: 0; }
+    25% { margin-left: -100%; }
+    45% { margin-left: -100%; }
+    50% { margin-left: -200%; }
+    70% { margin-left: -200%; }
+    75% { margin-left: -300%; }
+    100% { margin-left: -300%; }
+}
+@media (max-width : 991px){
+    body{
+        padding:30px;
+    }
+    .slider-inner{
+        top: 50px;
+        padding: 0;
+
+    }
+}
+
+.carousel-indicators button {
+    background-color: white !important; /* Cambia el color de las barritas a blanco */
+}
+
+.carousel-indicators .active {
+    background-color: white !important; /* Mantiene el color blanco para el indicador activo */
+}

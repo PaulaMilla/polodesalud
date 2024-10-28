@@ -75,4 +75,5 @@ public class NoticiaService {
     public void eliminarNoticia(Integer id) {
         noticiaRepository.deleteById(id);
     }
+
 }
