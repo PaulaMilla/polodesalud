@@ -1,7 +1,9 @@
 package com.ubiobio.polodesalud.rest;
 
 import com.ubiobio.polodesalud.model.NoticiaDTO;
+import com.ubiobio.polodesalud.model.ProfesionalDTO;
 import com.ubiobio.polodesalud.service.NoticiaService;
+import com.ubiobio.polodesalud.service.ProfesionalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,10 +14,12 @@ import java.util.List;
 @Controller
 public class NavegationController {
     private final NoticiaService noticiaService;
+    private final ProfesionalService profesionalService;
 
     @Autowired
-    public NavegationController(NoticiaService noticiaService) {  // Constructor con Autowired
+    public NavegationController(NoticiaService noticiaService, ProfesionalService profesionalService) {  // Constructor con Autowired
         this.noticiaService = noticiaService;
+        this.profesionalService = profesionalService;
     }
 
     @GetMapping("/noticia")
@@ -34,10 +38,17 @@ public class NavegationController {
     }
     @GetMapping("/contacto")
     public String mostrarContactos(Model model) {
+        List<ProfesionalDTO> profesional = profesionalService.listarTodas();
+        model.addAttribute("profesional", profesional);
         return "contactos";  // Asegúrate de que este nombre coincida con "noticia.html"
+
     }
     @GetMapping("/about-us")
     public String mostrarAboutUs(Model model) {
         return "about-us";  // Asegúrate de que este nombre coincida con "noticia.html"
+    }
+    @GetMapping ("/profesional")
+    public String mostrarProfesionales(Model model){
+        return ("profesional"); // Asegúrate de que este nombre coincida con "noticia.html"
     }
 }
