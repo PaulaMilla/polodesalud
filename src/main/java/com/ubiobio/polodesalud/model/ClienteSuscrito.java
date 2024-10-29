@@ -55,6 +55,8 @@ public class ClienteSuscrito {
         return correo;
     }
 
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
     public void setCorreo(String correo) {
         this.correo = correo;
     }
