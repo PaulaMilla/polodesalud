@@ -113,4 +113,5 @@ public class Proyecto {
         this.categoria = categoria;
     }
 
+    public void setCreadorP(CreadorContenido creadorP) { this.creadorP = creadorP; }
 }

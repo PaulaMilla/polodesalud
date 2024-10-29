@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>Proyectos</title>
 </head>
 <body>
 <a href="/">Ir al inicio</a>
+<h1>Proyectos del Polo de Salud Ñuble</h1>
+<ul>
+    <!-- Itera sobre cada noticia en la lista -->
+    <li th:each="proyecto : ${proyectos}">
+        <h2 th:text="${proyecto.titulo}">Título del Proyecto</h2>
+        <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
+        <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría</span></p>
+        <p>Estado: <span th:text="${proyecto.estado}">Estado</span></p>
+        <p th:text="${proyecto.documento_adjunto}">Documento adjunto</p>
+    </li>
+</ul>
+
 </body>
 </html>

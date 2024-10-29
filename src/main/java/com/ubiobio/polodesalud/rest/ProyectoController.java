@@ -1,34 +1,33 @@
 package com.ubiobio.polodesalud.rest;
-import com.ubiobio.polodesalud.model.Proyecto;
-import com.ubiobio.polodesalud.repository.ProyectoRepository;
+import com.ubiobio.polodesalud.model.ProyectoDTO;
+import com.ubiobio.polodesalud.service.ProyectoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/proyecto")
 public class ProyectoController {
-    private final ProyectoRepository proyectoRepository;
+    private final ProyectoService proyectoService;
 
     @Autowired
-    public ProyectoController(ProyectoRepository proyectoRepository) {
-        this.proyectoRepository = proyectoRepository;
-    }
+    public ProyectoController(ProyectoService proyectoService) { this.proyectoService = proyectoService; }
 
     @PostMapping
-    public Proyecto agregarProyecto(@RequestBody Proyecto proyecto) {
-        return proyectoRepository.save(proyecto);
+    public ProyectoDTO agregarProyecto(@RequestBody ProyectoDTO proyectoDTO) {
+        return proyectoService.agregarProyecto(proyectoDTO);
     }
 
     @GetMapping("/{id_proyecto}")
-    public Proyecto buscarProyectoPorId(@PathVariable Long id_proyecto) {
-        return proyectoRepository.findById(id_proyecto).orElse(null);
+    public ProyectoDTO buscarProyectoPorId(@PathVariable Long id_proyecto) {
+        Optional<ProyectoDTO> proyectoDTO = proyectoService.buscarPorId(id_proyecto);
+        return proyectoDTO.orElse(null);
     }
 
     @DeleteMapping("/{id_proyecto}")
     public void eliminarProyecto(@PathVariable Long id_proyecto) {
-        proyectoRepository.deleteById(id_proyecto);
+        proyectoService.eliminarProyecto(id_proyecto);
     }
 }
 
