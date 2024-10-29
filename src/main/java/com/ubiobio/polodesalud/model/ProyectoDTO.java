@@ -8,11 +8,13 @@ public class ProyectoDTO {
     private String titulo;
     private String esborrador;
     private String documento_adjunto;
+    private CategoriaProyecto categoria;
+    private CreadorContenido creadorP;
 
     public ProyectoDTO() {
     }
 
-    public ProyectoDTO(Long id_proyecto, String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto) {
+    public ProyectoDTO(Long id_proyecto, String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
         this.id_proyecto = id_proyecto;
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
@@ -20,6 +22,8 @@ public class ProyectoDTO {
         this.titulo = titulo;
         this.esborrador = esborrador;
         this.documento_adjunto = documento_adjunto;
+        this.categoria = categoria;
+        this.creadorP = creadorP;
     }
 
     public Long getId_proyecto() {
@@ -76,5 +80,21 @@ public class ProyectoDTO {
 
     public void setDocumento_adjunto(String documento_adjunto) {
         this.documento_adjunto = documento_adjunto;
+    }
+
+    public CategoriaProyecto getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(CategoriaProyecto categoria) {
+        this.categoria = categoria;
+    }
+
+    public CreadorContenido getCreadorP() {
+        return creadorP;
+    }
+
+    public void setCreadorP(CreadorContenido creadorP) {
+        this.creadorP = creadorP;
     }
 }
