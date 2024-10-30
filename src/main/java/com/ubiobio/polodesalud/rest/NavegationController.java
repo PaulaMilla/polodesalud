@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 public class NavegationController {
@@ -20,6 +21,14 @@ public class NavegationController {
     public NavegationController(NoticiaService noticiaService, ProfesionalService profesionalService) {  // Constructor con Autowired
         this.noticiaService = noticiaService;
         this.profesionalService = profesionalService;
+    }
+
+    @GetMapping("/")
+    public String mostrarCarousel(Model model) {
+        List<NoticiaDTO> todasLasNoticias = noticiaService.listarTodas();
+        List<NoticiaDTO> noticias = todasLasNoticias.stream().limit(3).collect(Collectors.toList());
+        model.addAttribute("noticias", noticias);
+        return "index";
     }
 
     @GetMapping("/noticia")
