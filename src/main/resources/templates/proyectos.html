@@ -2,20 +2,35 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Proyectos</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1 { color: #2c3e50; }
+        h2 { margin: 0; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 20px; }
+        .estado { margin-top: 30px; }
+    </style>
 </head>
 <body>
 <a href="/">Ir al inicio</a>
 <h1>Proyectos del Polo de Salud Ñuble</h1>
-<ul>
-    <!-- Itera sobre cada noticia en la lista -->
-    <li th:each="proyecto : ${proyectos}">
-        <h2 th:text="${proyecto.titulo}">Título del Proyecto</h2>
-        <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
-        <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría</span></p>
-        <p>Estado: <span th:text="${proyecto.estado}">Estado</span></p>
-        <p th:text="${proyecto.documento_adjunto}">Documento adjunto</p>
-    </li>
-</ul>
+
+<div th:each="estado : ${estados}">
+    <h2 class="estado" th:text="${estado}">Estado</h2>
+    <ul>
+        <li th:each="proyecto : ${proyectosPorEstado[estado]}">
+            <h3 th:text="${proyecto.titulo}">Título del Proyecto</h3>
+            <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
+            <p>Categoría: <span th:text="${proyecto.categoria?.nombre}">Categoría</span></p>
+            <p>Estado: <span th:text="${proyecto.estado}">Estado</span></p>
+            <p>
+                Documento adjunto:
+                <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a>
+            </p>
+        </li>
+    </ul>
+</div>
+
 
 </body>
 </html>
