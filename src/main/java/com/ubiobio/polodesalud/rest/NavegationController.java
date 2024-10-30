@@ -60,4 +60,8 @@ public class NavegationController {
     public String mostrarProfesionales(Model model){
         return ("profesional"); // Asegúrate de que este nombre coincida con "noticia.html"
     }
+    @GetMapping ("/formulariosuscripcion")
+    public String mostrarformularios (Model model){
+        return ("formulariosuscripcion");
+    }
 }

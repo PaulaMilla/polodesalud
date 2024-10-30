@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <title>Registro de Usuario</title>
+  <link rel="stylesheet" href="../static/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar bg-body-tertiary">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="https://dgce.ubiobio.cl/img/descargas/escudo/d/escudo-color-gradiente.png" alt="Bootstrap" width="70" height="48">
+    </a>
+  </div>
+</nav>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/static">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/noticia">Noticias</a>
+        </li>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/proyecto">Proyectos</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="/carrera" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Carreras
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Sede_Chillan/47/">Medicina</a></li>
+            <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/22/Enfermeria/">Enfermeria</a></li>
+            <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/25/Nutricion_y_Dietetica/">Nutrición y Dietética</a></li>
+            <li><a class="dropdown-item" href="https://formacioncontinua.ubiobio.cl/">Postgrados</a></li>
+          </ul>
+        </li>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contacto">Contacto</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about-us">Acerca de nosotros</a>
+        </li>
+
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<h1>Regístrate para obtener acceso</h1>
+<form action="RegistroServlet" method="post">
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" name="nombre" required>
+
+  <label for="apellido">Apellido:</label>
+  <input type="text" id="apellido" name="apellido" required>
+
+  <label for="email">Correo electrónico:</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="contraseña">Contraseña:</label>
+  <input type="password" id="contraseña" name="contraseña" required>
+
+  <input type="submit" value="Registrarse">
+</form>
+</body>
+</html>
