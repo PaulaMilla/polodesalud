@@ -44,7 +44,7 @@ public class NavegationController {
         model.addAttribute("noticias", noticias);
         return "noticias";  // Asegúrate de que este nombre coincida con "noticia.html"
     }
-    @GetMapping("/carreras")
+    @GetMapping("/carrera")
     public String mostrarCarreras() {
         return "carreras";  // Asegúrate de que este nombre coincida con "noticia.html"
     }

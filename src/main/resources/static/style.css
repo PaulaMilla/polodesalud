@@ -8,10 +8,7 @@
 body {
     background-color: #FFFFFF;
 }
-.carousel-caption h5, /* Selecciona el título */
-.carousel-caption p {  /* Selecciona la descripción */
-    color: white;      /* Cambia el color del texto a blanco */
-}
+
 .titulo {
     text-align: center;
     font-size: 40px;
@@ -19,15 +16,13 @@ body {
 }
 
 .carousel-container {
-
     max-width: 800px; /* Cambia este valor para ajustar el tamaño */
     margin: 20px auto; /* Centra el carrusel y da un margen superior e inferior */
 }
 
 .carousel-inner {
-
-    width: 600px;
-    height: auto;
+    width: 800px;
+    height: 300px;
     margin: 50px auto 0;
     overflow: hidden;
 }
@@ -82,10 +77,15 @@ body {
     }
 }
 
-.carousel-indicators button {
-    background-color: white !important; /* Cambia el color de las barritas a blanco */
+/* Estilo para la barra de navegación */
+.navbar .nav-link {
+    font-size: 20px; /* Aumenta el tamaño de la fuente en la barra de navegación */
+    font-weight: bold; /* Opción para hacer el texto más destacado */
 }
 
-.carousel-indicators .active {
-    background-color: white !important; /* Mantiene el color blanco para el indicador activo */
+.carousel-inner .carousel-item img {
+    width: 100%; /* Ajusta la imagen al tamaño del contenedor */
+    height: 300px; /* Fija la altura para mantener un tamaño uniforme */
+    object-fit: cover; /* Recorta la imagen para ajustarse sin deformarse */
+    border-radius: 10px; /* Bordes redondeados para un aspecto más estilizado */
 }
