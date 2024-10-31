@@ -52,19 +52,7 @@ public class NavegationController {
     @GetMapping("/proyecto")
     public String mostrarProyectos(Model model) {
         List<ProyectoDTO> proyectos = proyectoService.listarTodos();
-
-    // Define los estados posibles
-        List<String> estados = Arrays.asList("En Planificación", "En Progreso", "Finalizado");
-
-    // Crea un mapa para agrupar los proyectos por estado
-        Map<String, List<ProyectoDTO>> proyectosPorEstado = new HashMap<>();
-        for(String estado : estados) {
-            proyectosPorEstado.put(estado, proyectos.stream()
-                    .filter(proyecto -> proyecto.getEstado().equals(estado))
-                    .collect(Collectors.toList()));
-        }
-        model.addAttribute("proyectosPorEstado", proyectosPorEstado);
-        model.addAttribute("estados", estados); // Añadir la lista de estados
+        model.addAttribute("proyectos", proyectos);
         return "proyectos";  // Asegúrate de que este nombre coincida con "proyectos.html"
     }
 
