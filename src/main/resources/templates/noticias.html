@@ -72,7 +72,12 @@
         <p>Fecha: <span th:text="${noticia.fcNoticias}">Fecha de Creación</span></p>
         <p>Visitas: <span th:text="${noticia.contadorVisitas}">Contador de Visitas</span></p>
         <p th:if="${noticia.enlace}">Enlace: <a th:href="${noticia.enlace}" th:text="${noticia.enlace}">Enlace a la Noticia</a></p>
-        <p>Creado por: <span th:text="${noticia.creadorN.nombre} + ' ' + ${noticia.creadorN.apellido}"></span></p>
+        <p th:if="${noticia.creadorN != null}">
+            Creado por: <span th:text="${noticia.creadorN.nombre} + ' ' + ${noticia.creadorN.apellido}"></span>
+        </p>
+        <p th:if="${noticia.creadorN == null}">
+            Creado por: <span>Desconocido</span>
+        </p>
         <p><button onclick="">Compartir noticia</button></p>
     </li>
 </ul>

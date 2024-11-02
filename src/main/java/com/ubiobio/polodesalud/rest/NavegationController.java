@@ -3,9 +3,7 @@ package com.ubiobio.polodesalud.rest;
 import com.ubiobio.polodesalud.model.NoticiaDTO;
 import com.ubiobio.polodesalud.model.ProfesionalDTO;
 import com.ubiobio.polodesalud.model.ProyectoDTO;
-import com.ubiobio.polodesalud.service.NoticiaService;
-import com.ubiobio.polodesalud.service.ProfesionalService;
-import com.ubiobio.polodesalud.service.ProyectoService;
+import com.ubiobio.polodesalud.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,12 +20,16 @@ public class NavegationController {
     private final NoticiaService noticiaService;
     private final ProfesionalService profesionalService;
     private final ProyectoService proyectoService;
+    private final CreadorContenidoService creadorContenidoService;
+    private final CategoriaNoticiaService categoriaNoticiaService;
 
     @Autowired
-    public NavegationController(NoticiaService noticiaService, ProfesionalService profesionalService, ProyectoService proyectoService) {  // Constructor con Autowired
+    public NavegationController(NoticiaService noticiaService, ProfesionalService profesionalService, ProyectoService proyectoService, CreadorContenidoService creadorContenidoService, CategoriaNoticiaService categoriaNoticiaService) {  // Constructor con Autowired
         this.noticiaService = noticiaService;
         this.profesionalService = profesionalService;
         this.proyectoService = proyectoService;
+        this.creadorContenidoService = creadorContenidoService;
+        this.categoriaNoticiaService = categoriaNoticiaService;
     }
 
     @GetMapping("/")
@@ -75,4 +77,18 @@ public class NavegationController {
     public String mostrarformularios (Model model){
         return ("formulariosuscripcion");
     }
+
+    @GetMapping("/adminPage")
+    public String loginCreador(){
+        return ("adminPage");
+    }
+
+    @GetMapping("/crearNoticia")
+    public String mostrarFormularioCreacion(Model model) {
+        model.addAttribute("noticia", new NoticiaDTO());
+        model.addAttribute("creadores", creadorContenidoService.getAllCreadores()); // Ajusta según tu método de servicio
+        model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas()); // Ajusta según tu método de servicio
+        return "crearNoticia";
+    }
+
 }

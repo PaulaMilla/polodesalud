@@ -5,6 +5,7 @@ import com.ubiobio.polodesalud.model.Noticia;
 import com.ubiobio.polodesalud.repository.NoticiaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -24,7 +25,6 @@ public class NoticiaService {
     // Convertir entidad a DTO
     private NoticiaDTO convertirADTO(Noticia noticia) {
         return new NoticiaDTO(
-                noticia.getIdPublicacion(),
                 noticia.getTitulo(),
                 noticia.getContadorVisitas(),
                 noticia.getFcNoticias(),
@@ -74,6 +74,12 @@ public class NoticiaService {
     // Eliminar una noticia por su ID
     public void eliminarNoticia(Integer id) {
         noticiaRepository.deleteById(id);
+    }
+
+    @Transactional
+    public void eliminarPorTitulo(String titulo) {
+        // Implementación para eliminar la noticia por título
+        noticiaRepository.eliminarPorTitulo(titulo);
     }
 
 }

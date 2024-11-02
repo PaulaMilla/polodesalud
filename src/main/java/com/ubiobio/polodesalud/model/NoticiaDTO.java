@@ -18,8 +18,7 @@ public class NoticiaDTO {
     public NoticiaDTO() {}
 
     // Constructor con parámetros
-    public NoticiaDTO(Integer idPublicacion, String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CreadorContenido creadorN, CategoriaNoticia categoria) {
-        this.idPublicacion = idPublicacion;
+    public NoticiaDTO(String titulo, Integer contadorVisitas, LocalDate fcNoticias, String descripcion, String esBorrador, String enlace, String documentoAdjunto, CreadorContenido creadorN, CategoriaNoticia categoria) {
         this.titulo = titulo;
         this.contadorVisitas = contadorVisitas;
         this.fcNoticias = fcNoticias;
@@ -110,5 +109,9 @@ public class NoticiaDTO {
 
     public void setCategoria(CategoriaNoticia categoria) {
         this.categoria = categoria;
+    }
+
+    public void setCreadorN(CreadorContenido creador) {
+        this.creadorN = creador;
     }
 }

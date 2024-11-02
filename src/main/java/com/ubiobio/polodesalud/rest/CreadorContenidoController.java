@@ -28,12 +28,12 @@ public class CreadorContenidoController {
     }
 
     @GetMapping("/{id_user}")
-    public CreadorContenido buscarCreadorContenidoPorId(@PathVariable Long id_user) {
+    public CreadorContenido buscarCreadorContenidoPorId(@PathVariable Integer id_user) {
         return creadorContenidoRepository.findById(id_user).get();
     }
 
     @DeleteMapping("/{id_user}")
-    public void deletecreadorContenido(@PathVariable Long id) {
+    public void deletecreadorContenido(@PathVariable Integer id) {
         creadorContenidoRepository.deleteById(id);
     }
 
