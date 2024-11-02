@@ -86,8 +86,8 @@ public class NavegationController {
     @GetMapping("/crearNoticia")
     public String mostrarFormularioCreacion(Model model) {
         model.addAttribute("noticia", new NoticiaDTO());
-        model.addAttribute("creadores", creadorContenidoService.getAllCreadores()); // Ajusta según tu método de servicio
-        model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas()); // Ajusta según tu método de servicio
+        model.addAttribute("creadores", creadorContenidoService.getAllCreadores());
+        model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas());
         return "crearNoticia";
     }
 

@@ -17,22 +17,22 @@ public class CreadorContenidoService {
     @Autowired
     private CreadorContenidoRepository creadorContenidoRepository;
 
-    // Método para guardar un nuevo CreadorContenido
+    // Guardar un nuevo CreadorContenido
     public CreadorContenido saveCreador(CreadorContenido creadorContenido) {
         return creadorContenidoRepository.save(creadorContenido);
     }
 
-    // Método para obtener todos los Creadores de Contenido
+    // Obtener todos los Creadores de Contenido
     public List<CreadorContenido> getAllCreadores() {
         return creadorContenidoRepository.findAll();
     }
 
-    // Método para obtener un CreadorContenido por su id
+    // Obtener un CreadorContenido por su id
     public Optional<CreadorContenido> getCreadorById(Integer id) {
         return creadorContenidoRepository.findById(id);
     }
 
-    // Método para actualizar un CreadorContenido
+    // Actualizar un CreadorContenido
     public CreadorContenido updateCreador(CreadorContenido creadorContenido) {
         if(creadorContenidoRepository.existsById(creadorContenido.getId_user())) {
             return creadorContenidoRepository.save(creadorContenido);
@@ -41,7 +41,7 @@ public class CreadorContenidoService {
         }
     }
 
-    // Método para eliminar un CreadorContenido por su id
+    // Eliminar un CreadorContenido por su id
     public void deleteCreador(Integer id) {
         if(creadorContenidoRepository.existsById(id)) {
             creadorContenidoRepository.deleteById(id);
