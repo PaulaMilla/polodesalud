@@ -8,10 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -46,6 +44,21 @@ public class NavegationController {
         model.addAttribute("noticias", noticias);
         return "noticias";  // Asegúrate de que este nombre coincida con "noticia.html"
     }
+
+    @GetMapping("/noticia/buscar")
+    public String buscarNoticias(@RequestParam("query") String query, Model model) {
+        List<NoticiaDTO> noticias = noticiaService.listarTodas().stream()
+                .filter(noticia -> noticia.getTitulo().toLowerCase().contains(query.toLowerCase())
+                        || noticia.getDescripcion().toLowerCase().contains(query.toLowerCase())
+                        || (noticia.getCategoria() != null
+                        && noticia.getCategoria().getNombre().toLowerCase().contains(query.toLowerCase())))
+                .collect(Collectors.toList());
+
+        model.addAttribute("noticias", noticias);
+        model.addAttribute("query", query);  // para mostrar el valor de búsqueda en la vista
+        return "noticias";
+    }
+
     @GetMapping("/carrera")
     public String mostrarCarreras() {
         return "carreras";  // Asegúrate de que este nombre coincida con "noticia.html"
@@ -56,6 +69,20 @@ public class NavegationController {
         List<ProyectoDTO> proyectos = proyectoService.listarTodos();
         model.addAttribute("proyectos", proyectos);
         return "proyectos";  // Asegúrate de que este nombre coincida con "proyectos.html"
+    }
+
+    @GetMapping("/proyecto/buscar")
+    public String buscarProyectos(@RequestParam("query") String query, Model model) {
+        List<ProyectoDTO> proyectos = proyectoService.listarTodos().stream()
+                .filter(proyecto -> proyecto.getTitulo().toLowerCase().contains(query.toLowerCase())
+                        || proyecto.getDescripcion().toLowerCase().contains(query.toLowerCase())
+                        || (proyecto.getCategoria() != null
+                        && proyecto.getCategoria().getNombre().toLowerCase().contains(query.toLowerCase())))
+                .collect(Collectors.toList());
+
+        model.addAttribute("proyectos", proyectos);
+        model.addAttribute("query", query);  // para mostrar el valor de búsqueda en la vista
+        return "proyectos";
     }
 
     @GetMapping("/contacto")

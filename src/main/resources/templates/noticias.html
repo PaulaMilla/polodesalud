@@ -55,32 +55,41 @@
                 </li>
 
             </ul>
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
+            <form class="d-flex" role="search" action="/noticia/buscar" method="get">
+                <input class="form-control me-2" type="search" name="query" placeholder="Buscar noticias" aria-label="Buscar">
+                <button class="btn btn-outline-success" type="submit">Buscar</button>
             </form>
         </div>
     </div>
 </nav>
 
 <h1>Lista de Noticias</h1>
-<ul>
-    <!-- Itera sobre cada noticia en la lista -->
-    <li th:each="noticia : ${noticias}">
-        <h2 th:text="${noticia.titulo}">Título de la Noticia</h2>
-        <p th:text="${noticia.descripcion}">Descripción de la Noticia</p>
-        <p>Fecha: <span th:text="${noticia.fcNoticias}">Fecha de Creación</span></p>
-        <p>Visitas: <span th:text="${noticia.contadorVisitas}">Contador de Visitas</span></p>
-        <p th:if="${noticia.enlace}">Enlace: <a th:href="${noticia.enlace}" th:text="${noticia.enlace}">Enlace a la Noticia</a></p>
-        <p th:if="${noticia.creadorN != null}">
-            Creado por: <span th:text="${noticia.creadorN.nombre} + ' ' + ${noticia.creadorN.apellido}"></span>
-        </p>
-        <p th:if="${noticia.creadorN == null}">
-            Creado por: <span>Desconocido</span>
-        </p>
-        <p><button onclick="">Compartir noticia</button></p>
-    </li>
-</ul>
+<div th:if="${query}">
+    <h2 th:text="'Resultados de búsqueda para: ' + ${query}"></h2>
+</div>
 
+<div th:if="${noticias.size() == 0}">
+    <p>No se encontraron noticias con el término de búsqueda.</p>
+</div>
+
+<div th:if="${noticias.size() > 0}">
+    <ul>
+        <!-- Itera sobre cada noticia en la lista -->
+        <li th:each="noticia : ${noticias}">
+            <h2 th:text="${noticia.titulo}">Título de la Noticia</h2>
+            <p th:text="${noticia.descripcion}">Descripción de la Noticia</p>
+            <p>Fecha: <span th:text="${noticia.fcNoticias}">Fecha de Creación</span></p>
+            <p>Visitas: <span th:text="${noticia.contadorVisitas}">Contador de Visitas</span></p>
+            <p th:if="${noticia.enlace}">Enlace: <a th:href="${noticia.enlace}" th:text="${noticia.enlace}">Enlace a la Noticia</a></p>
+            <p th:if="${noticia.creadorN != null}">
+                Creado por: <span th:text="${noticia.creadorN.nombre} + ' ' + ${noticia.creadorN.apellido}"></span>
+            </p>
+            <p th:if="${noticia.creadorN == null}">
+                Creado por: <span>Desconocido</span>
+            </p>
+            <p><button onclick="">Compartir noticia</button></p>
+        </li>
+    </ul>
+</div>
 </body>
 </html>

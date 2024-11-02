@@ -31,7 +31,6 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/noticia">Noticias</a>
                 </li>
-                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/proyecto">Proyectos</a>
                 </li>
@@ -46,7 +45,6 @@
                         <li><a class="dropdown-item" href="https://formacioncontinua.ubiobio.cl/">Postgrados</a></li>
                     </ul>
                 </li>
-                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/contacto">Contacto</a>
                 </li>
@@ -55,41 +53,49 @@
                 </li>
 
             </ul>
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
+            <form class="d-flex" role="search" action="/proyecto/buscar" method="get">
+                <input class="form-control me-2" type="search" name="query" placeholder="Buscar proyecto" aria-label="Buscar">
+                <button class="btn btn-outline-success" type="submit">Buscar</button>
             </form>
         </div>
     </div>
 </nav>
 
 <h1>Proyectos del Polo de Salud Ñuble</h1>
+<br>
 
-<div>
-    <h2>En Planificación</h2>
+<div th:if="${query}">
+    <h2 th:text="'Resultados de búsqueda para: ' + ${query}"></h2>
+</div>
+
+<div th:if="${proyectos.size() == 0}">
+    <p>No se encontraron proyectos con el término de búsqueda.</p>
+</div>
+
+<div th:if="${proyectos.size() > 0}">
     <ul>
+        <h2>En Planificación</h2>
         <li th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Planificación'">
-            <h3 th:text="${proyecto.titulo}">Título del Proyecto</h3>
+            <h4 th:text="${proyecto.titulo}">Título del Proyecto</h4>
             <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
-            <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría del Proyecto</span></p>
-            <p>Documento adjunto: <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a></p>
+            <p>Categoría: <span th:text="${proyecto.categoria?.nombre}">Categoría</span></p>
+            <p>
+                Documento adjunto:
+                <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a>
+            </p>
         </li>
-    </ul>
-
-    <h2>En Progreso</h2>
-    <ul>
+        <br>
+        <h2>En Progreso</h2>
         <li th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Progreso'">
-            <h3 th:text="${proyecto.titulo}">Título del Proyecto</h3>
+            <h4 th:text="${proyecto.titulo}">Título del Proyecto</h4>
             <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
             <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría del Proyecto</span></p>
             <p>Documento adjunto: <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a></p>
         </li>
-    </ul>
-
-    <h2>Finalizado</h2>
-    <ul>
+        <br>
+        <h2>Finalizado</h2>
         <li th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'Finalizado'">
-            <h3 th:text="${proyecto.titulo}">Título del Proyecto</h3>
+            <h4 th:text="${proyecto.titulo}">Título del Proyecto</h4>
             <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
             <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría del Proyecto</span></p>
             <p>Documento adjunto: <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a></p>
