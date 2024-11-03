@@ -63,7 +63,7 @@
     </div>
 </nav>
 
-<h1>Lista de Noticias</h1>
+
 <div th:if="${query}">
     <h2 th:text="'Resultados de búsqueda para: ' + ${query}"></h2>
 </div>
@@ -72,24 +72,28 @@
     <p>No se encontraron noticias con el término de búsqueda.</p>
 </div>
 
-<div th:if="${noticias.size() > 0}">
+
+
     <ul>
-        <!-- Itera sobre cada noticia en la lista -->
-        <li th:each="noticia : ${noticias}">
-            <h2 th:text="${noticia.titulo}">Título de la Noticia</h2>
-            <p th:text="${noticia.descripcion}">Descripción de la Noticia</p>
-            <p>Fecha: <span th:text="${noticia.fcNoticias}">Fecha de Creación</span></p>
-            <p>Visitas: <span th:text="${noticia.contadorVisitas}">Contador de Visitas</span></p>
-            <p th:if="${noticia.enlace}">Enlace: <a th:href="${noticia.enlace}" th:text="${noticia.enlace}">Enlace a la Noticia</a></p>
-            <p th:if="${noticia.creadorN != null}">
-                Creado por: <span th:text="${noticia.creadorN.nombre} + ' ' + ${noticia.creadorN.apellido}"></span>
-            </p>
-            <p th:if="${noticia.creadorN == null}">
-                Creado por: <span>Desconocido</span>
-            </p>
-            <p><button onclick="">Compartir noticia</button></p>
-        </li>
+
+        <div class="container mt-4 jojo">
+            <div class ="row">
+                <div th:each="noticia : ${noticias}" class="col-md-3 mb-3">
+                    <div class="card">
+                        <img th:src="${noticia.enlace}" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 th:text="${noticia.titulo}" class="card-title"></h5>
+                            <p th:text="${noticia.descripcion}" class="card-text"></p>
+                            <a href="#" class="btn btn-primary">Ver mas</a>
+                            <div class="card-footer text-muted">
+                                <h6 th:text="${noticia.fcNoticias}" ></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </ul>
-</div>
+
 </body>
 </html>

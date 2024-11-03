@@ -40,7 +40,7 @@ public class NavegationController {
 
     @GetMapping("/noticia")
     public String mostrarNoticias(Model model) {
-        List<NoticiaDTO> noticias = noticiaService.listarTodas();
+        List<NoticiaDTO> noticias = noticiaService.ordenarNoticias();
         model.addAttribute("noticias", noticias);
         return "noticias";  // Asegúrate de que este nombre coincida con "noticia.html"
     }

@@ -82,4 +82,9 @@ public class NoticiaService {
         noticiaRepository.eliminarPorTitulo(titulo);
     }
 
+
+    public List<NoticiaDTO> ordenarNoticias(){
+       return noticiaRepository.listarPorOrden().stream().map(this::convertirADTO).collect(Collectors.toList());
+    }
+
 }
