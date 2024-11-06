@@ -68,7 +68,7 @@ public class NavegationController {
     public String mostrarProyectos(Model model) {
         List<ProyectoDTO> proyectos = proyectoService.listarTodos();
         model.addAttribute("proyectos", proyectos);
-        return "proyectos";  // Asegúrate de que este nombre coincida con "proyectos.html"
+        return "proyectos";
     }
 
     @GetMapping("/proyecto/buscar")

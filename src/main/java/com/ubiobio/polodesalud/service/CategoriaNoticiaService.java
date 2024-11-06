@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoriaNoticiaService {
@@ -16,7 +17,7 @@ public class CategoriaNoticiaService {
         return categoriaNoticiaRepository.findAll();
     }
 
-    public CategoriaNoticia findById(Integer categoria) {
-        return categoriaNoticiaRepository.findById(categoria).get();
+    public Optional<CategoriaNoticia> findById(Integer categoria) {
+        return Optional.of(categoriaNoticiaRepository.findById(categoria).get());
     }
 }

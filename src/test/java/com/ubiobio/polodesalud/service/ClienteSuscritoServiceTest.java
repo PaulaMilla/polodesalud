@@ -2,8 +2,6 @@ package com.ubiobio.polodesalud.service;
 
 import com.ubiobio.polodesalud.model.ClienteSuscrito;
 import com.ubiobio.polodesalud.model.ClienteSuscritoDTO;
-import com.ubiobio.polodesalud.model.Noticia;
-import com.ubiobio.polodesalud.model.NoticiaDTO;
 import com.ubiobio.polodesalud.repository.ClienteSuscritoRepository;
 import com.ubiobio.polodesalud.service.ClienteSuscritoService;
 import org.junit.jupiter.api.Test;
@@ -12,7 +10,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,24 +26,23 @@ public class ClienteSuscritoServiceTest {
     @InjectMocks
     private ClienteSuscritoService clienteSuscritoService;
 
-  /*  @Test
-    void siInvocoListarClientesYSiExistenClientesDebeRetornarClienteSuscritoDTOList(){
+   @Test
+    void siInvocoListarClientesSuscritosYSiExistenClientesSuscritosDebeRetornarClienteSuscritoDTOList(){
         //Arrange
-        List<NoticiaDTO> resultado;
-        List<Noticia> noticias = getListaNoticia();
-        when(noticiaRepository.findAll()).thenReturn(noticias);
+        List<ClienteSuscritoDTO> resultado;
+        List<ClienteSuscrito> clienteSuscritos = getListaClientes();
+        when(clienteSuscritoRepository.findAll()).thenReturn(clienteSuscritos);
 
         //Act
-        resultado = noticiaService.listarTodas();
+        resultado = clienteSuscritoService.listarTodos();
 
         //Assert
         assertNotNull(resultado);
-        assertEquals(noticias.size(),resultado.size());
-        assertEquals(noticias.get(0).getIdPublicacion(),resultado.get(0).getIdPublicacion());
-        assertEquals(noticias.get(1).getIdPublicacion(),resultado.get(1).getIdPublicacion());
+        assertEquals(clienteSuscritos.size(),resultado.size());
+        assertEquals(clienteSuscritos.get(0).getId(),resultado.get(0).getId());
+        assertEquals(clienteSuscritos.get(1).getId(),resultado.get(1).getId());
     }
 
-   */
     private List<ClienteSuscrito> getListaClientes(){
         ClienteSuscrito cliente1 = new ClienteSuscrito();
         cliente1.setNombre("Cliente 1");
