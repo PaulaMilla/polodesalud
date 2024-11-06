@@ -170,7 +170,7 @@ public class NoticiaServiceTest {
         // Configurar el comportamiento del mock
         when(noticiaRepository.listarPorOrden()).thenReturn(noticiasOrdenadas);
 
-        // Llamada al método a probar
+        // Llamada al metodo a probar
         List<NoticiaDTO> resultado = noticiaService.ordenarNoticias();
 
         // Verificaciones
@@ -181,7 +181,7 @@ public class NoticiaServiceTest {
         assertEquals("Título B", resultado.get(1).getTitulo());
         assertEquals("Título A", resultado.get(2).getTitulo());
 
-        // Verificar que el método listarPorOrden fue llamado una vez
+        // Verificar que el metodo listarPorOrden fue llamado una vez
         verify(noticiaRepository, times(1)).listarPorOrden();
     }
 
