@@ -13,6 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -82,6 +83,106 @@ public class NoticiaServiceTest {
         noticias.add(noticia3);
 
         return noticias;
+    }
+
+    @Test
+    void testAgregarNoticia() {
+        // Configuración de los datos de prueba
+        NoticiaDTO noticiaDTO = new NoticiaDTO(
+                "Título de prueba",
+                0,
+                LocalDate.now(),
+                "Descripción de prueba",
+                "no",
+                "http://enlace.com",
+                "documento.pdf",
+                null,
+                null
+        );
+
+        Noticia noticia = new Noticia(
+                noticiaDTO.getTitulo(),
+                noticiaDTO.getContadorVisitas(),
+                noticiaDTO.getFcNoticias(),
+                noticiaDTO.getDescripcion(),
+                noticiaDTO.getEsBorrador(),
+                noticiaDTO.getEnlace(),
+                noticiaDTO.getDocumentoAdjunto(),
+                noticiaDTO.getCategoria(),
+                noticiaDTO.getCreadorN()
+        );
+
+        // Configurar el comportamiento del mock
+        when(noticiaRepository.save(any(Noticia.class))).thenReturn(noticia);
+
+        // Llamada al metodo
+        NoticiaDTO resultado = noticiaService.agregarNoticia(noticiaDTO);
+
+        // Verificaciones
+        assertEquals(noticiaDTO.getTitulo(), resultado.getTitulo());
+        assertEquals(noticiaDTO.getDescripcion(), resultado.getDescripcion());
+        assertEquals(noticiaDTO.getEnlace(), resultado.getEnlace());
+        assertEquals(noticiaDTO.getDocumentoAdjunto(), resultado.getDocumentoAdjunto());
+    }
+
+    @Test
+    void testOrdenarNoticias() {
+        // Crear instancias de Noticia con diferentes fechas
+        Noticia noticia1 = new Noticia(
+                "Título A",
+                10,
+                LocalDate.of(2023, 1, 10),
+                "Descripción A",
+                "no",
+                "http://enlaceA.com",
+                "documentoA.pdf",
+                null,
+                null
+        );
+
+        Noticia noticia2 = new Noticia(
+                "Título B",
+                20,
+                LocalDate.of(2023, 2, 15),
+                "Descripción B",
+                "no",
+                "http://enlaceB.com",
+                "documentoB.pdf",
+                null,
+                null
+        );
+
+        Noticia noticia3 = new Noticia(
+                "Título C",
+                5,
+                LocalDate.of(2023, 3, 20),
+                "Descripción C",
+                "false",
+                "http://enlaceC.com",
+                "documentoC.pdf",
+                null,
+                null
+        );
+
+        // Supongamos que listarPorOrden devuelve las noticias ordenadas por fecha descendente
+        List<Noticia> noticiasOrdenadas = Arrays.asList(noticia3, noticia2, noticia1);
+
+        // Configurar el comportamiento del mock
+        when(noticiaRepository.listarPorOrden()).thenReturn(noticiasOrdenadas);
+
+        // Llamada al método a probar
+        List<NoticiaDTO> resultado = noticiaService.ordenarNoticias();
+
+        // Verificaciones
+        assertEquals(3, resultado.size());
+
+        // Verificar que las noticias están en el orden esperado
+        assertEquals("Título C", resultado.get(0).getTitulo());
+        assertEquals("Título B", resultado.get(1).getTitulo());
+        assertEquals("Título A", resultado.get(2).getTitulo());
+
+        // Verificar que el método listarPorOrden fue llamado una vez
+        verify(noticiaRepository, times(1)).listarPorOrden();
     }
 
 }
