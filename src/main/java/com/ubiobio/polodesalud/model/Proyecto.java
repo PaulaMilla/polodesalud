@@ -114,4 +114,6 @@ public class Proyecto {
     }
 
     public void setCreadorP(CreadorContenido creadorP) { this.creadorP = creadorP; }
-}
+
+    }
+

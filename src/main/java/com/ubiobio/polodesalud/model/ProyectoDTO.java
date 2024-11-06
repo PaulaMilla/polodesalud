@@ -1,5 +1,7 @@
 package com.ubiobio.polodesalud.model;
 
+import java.time.LocalDate;
+
 public class ProyectoDTO {
     private Long id_proyecto;
     private String estado;
@@ -11,7 +13,7 @@ public class ProyectoDTO {
     private CategoriaProyecto categoria;
     private CreadorContenido creadorP;
 
-    public ProyectoDTO() {
+    public ProyectoDTO(int i, String estado, LocalDate now, String descripciónDePrueba, String wa, String url, String documentoAdjunto, Object categoria, Object creadorP) {
     }
 
     public ProyectoDTO(Long id_proyecto, String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
