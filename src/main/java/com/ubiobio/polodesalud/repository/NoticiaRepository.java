@@ -18,6 +18,6 @@ public interface NoticiaRepository extends JpaRepository<Noticia, Integer> {
     @Query("DELETE FROM Noticia n WHERE n.titulo = :titulo")
     void eliminarPorTitulo(@Param("titulo") String titulo);
 
-    @Query("from Noticia n order by n.fcNoticias")
+    @Query("from Noticia n order by n.fcNoticias desc")
     List<Noticia> listarPorOrden();
 }
