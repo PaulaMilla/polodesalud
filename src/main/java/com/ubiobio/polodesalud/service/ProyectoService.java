@@ -60,12 +60,12 @@ public class ProyectoService {
     }
 
 
-    public Optional<ProyectoDTO> buscarPorId(Long id) {
+    public Optional<ProyectoDTO> buscarPorId(Integer id) {
         Optional<Proyecto> proyecto = proyectoRepository.findById(id);
         return proyecto.map(this::convertirADTO);
     }
 
-    public void eliminarProyecto(Long id) {
+    public void eliminarProyecto(Integer id) {
         proyectoRepository.deleteById(id);
     }
 }

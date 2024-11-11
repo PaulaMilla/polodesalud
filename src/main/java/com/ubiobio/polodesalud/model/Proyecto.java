@@ -6,7 +6,7 @@ public class Proyecto {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
     @Column(name = "id_proyecto")
-    private Long id_proyecto;
+    private Integer id_proyecto;
     @Column(name = "estado")
     private String estado;
     @Column(name = "fc_proyecto")
@@ -45,11 +45,11 @@ public class Proyecto {
 
     // Getters and Setters
 
-    public Long getId_proyecto() {
+    public Integer getId_proyecto() {
         return id_proyecto;
     }
 
-    public void setId_proyecto(Long id_proyecto) {
+    public void setId_proyecto(Integer id_proyecto) {
         this.id_proyecto = id_proyecto;
     }
 

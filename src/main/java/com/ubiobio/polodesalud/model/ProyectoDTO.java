@@ -3,7 +3,7 @@ package com.ubiobio.polodesalud.model;
 import java.time.LocalDate;
 
 public class ProyectoDTO {
-    private Long id_proyecto;
+    private Integer id_proyecto;
     private String estado;
     private String fc_proyecto;
     private String descripcion;
@@ -13,10 +13,10 @@ public class ProyectoDTO {
     private CategoriaProyecto categoria;
     private CreadorContenido creadorP;
 
-    public ProyectoDTO(int i, String estado, LocalDate now, String descripciónDePrueba, String wa, String url, String documentoAdjunto, Object categoria, Object creadorP) {
+    public ProyectoDTO() {
     }
 
-    public ProyectoDTO(Long id_proyecto, String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
+    public ProyectoDTO(Integer id_proyecto, String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
         this.id_proyecto = id_proyecto;
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
@@ -28,11 +28,11 @@ public class ProyectoDTO {
         this.creadorP = creadorP;
     }
 
-    public Long getId_proyecto() {
+    public Integer getId_proyecto() {
         return id_proyecto;
     }
 
-    public void setId_proyecto(Long id_proyecto) {
+    public void setId_proyecto(Integer id_proyecto) {
         this.id_proyecto = id_proyecto;
     }
 

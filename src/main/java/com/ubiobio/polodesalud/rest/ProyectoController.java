@@ -20,13 +20,13 @@ public class ProyectoController {
     }
 
     @GetMapping("/{id_proyecto}")
-    public ProyectoDTO buscarProyectoPorId(@PathVariable Long id_proyecto) {
+    public ProyectoDTO buscarProyectoPorId(@PathVariable Integer id_proyecto) {
         Optional<ProyectoDTO> proyectoDTO = proyectoService.buscarPorId(id_proyecto);
         return proyectoDTO.orElse(null);
     }
 
     @DeleteMapping("/{id_proyecto}")
-    public void eliminarProyecto(@PathVariable Long id_proyecto) {
+    public void eliminarProyecto(@PathVariable Integer id_proyecto) {
         proyectoService.eliminarProyecto(id_proyecto);
     }
 }
