@@ -61,7 +61,7 @@ public class ProyectoServiceTest {
         proyecto2.setEstado("");
         proyecto2.setFc_proyecto(LocalDate.now());
         proyecto2.setDescripcion("Descripcion 2");
-        proyecto2.setEsborrador("0");;
+        proyecto2.setEsborrador("0");
         proyecto2.setDocumento_adjunto("http://www.google.com");
         proyecto2.setDocumento_adjunto("");
         Proyecto proyecto3 = new Proyecto();
