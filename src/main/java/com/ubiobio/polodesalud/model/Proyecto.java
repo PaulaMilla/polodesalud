@@ -1,6 +1,8 @@
 package com.ubiobio.polodesalud.model;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 public class Proyecto {
     @Id
@@ -10,7 +12,7 @@ public class Proyecto {
     @Column(name = "estado")
     private String estado;
     @Column(name = "fc_proyecto")
-    private String fc_proyecto;
+    private LocalDate fc_proyecto;
     @Column(name = "descripcion")
     private String descripcion;
     @Column(name = "titulo")
@@ -32,7 +34,7 @@ public class Proyecto {
     @JoinColumn(name = "id_creador") // Aquí se refiere a la columna en CreadorContenido
     private CreadorContenido creadorP;
 
-    public Proyecto(String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria,CreadorContenido creadorP) {
+    public Proyecto(String estado, LocalDate fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria,CreadorContenido creadorP) {
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
         this.descripcion = descripcion;
@@ -61,11 +63,11 @@ public class Proyecto {
         this.estado = estado;
     }
 
-    public String getFc_proyecto() {
+    public LocalDate getFc_proyecto() {
         return fc_proyecto;
     }
 
-    public void setFc_proyecto(String fc_proyecto) {
+    public void setFc_proyecto(LocalDate fc_proyecto) {
         this.fc_proyecto = fc_proyecto;
     }
 

@@ -1,11 +1,17 @@
 package com.ubiobio.polodesalud.model;
-
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.time.LocalDate;
 
 public class ProyectoDTO {
     private Integer id_proyecto;
     private String estado;
-    private String fc_proyecto;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    private LocalDate fc_proyecto;
+
     private String descripcion;
     private String titulo;
     private String esborrador;
@@ -16,7 +22,7 @@ public class ProyectoDTO {
     public ProyectoDTO() {
     }
 
-    public ProyectoDTO(Integer id_proyecto, String estado, String fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
+    public ProyectoDTO(Integer id_proyecto, String estado, LocalDate fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
         this.id_proyecto = id_proyecto;
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
@@ -27,6 +33,7 @@ public class ProyectoDTO {
         this.categoria = categoria;
         this.creadorP = creadorP;
     }
+
 
     public Integer getId_proyecto() {
         return id_proyecto;
@@ -44,11 +51,11 @@ public class ProyectoDTO {
         this.estado = estado;
     }
 
-    public String getFc_proyecto() {
+    public LocalDate getFc_proyecto() {
         return fc_proyecto;
     }
 
-    public void setFc_proyecto(String fc_proyecto) {
+    public void setFc_proyecto(LocalDate fc_proyecto) {
         this.fc_proyecto = fc_proyecto;
     }
 

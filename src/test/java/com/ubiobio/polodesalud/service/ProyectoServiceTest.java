@@ -1,6 +1,4 @@
 package com.ubiobio.polodesalud.service;
-import com.ubiobio.polodesalud.model.Noticia;
-import com.ubiobio.polodesalud.model.NoticiaDTO;
 import com.ubiobio.polodesalud.model.ProyectoDTO;
 import com.ubiobio.polodesalud.model.Proyecto;
 import com.ubiobio.polodesalud.repository.CategoriaProyectoRepository;
@@ -53,7 +51,7 @@ public class ProyectoServiceTest {
         Proyecto proyecto1 = new Proyecto();
         proyecto1.setTitulo("Titulo 1");
         proyecto1.setEstado("");
-        proyecto1.setFc_proyecto("2024-10-28");
+        proyecto1.setFc_proyecto(LocalDate.now());
         proyecto1.setDescripcion("Descripcion 1");
         proyecto1.setEsborrador("0");
         proyecto1.setDocumento_adjunto("http://www.google.com");
@@ -61,7 +59,7 @@ public class ProyectoServiceTest {
         Proyecto proyecto2 = new Proyecto();
         proyecto2.setTitulo("Titulo 2");
         proyecto2.setEstado("");
-        proyecto2.setFc_proyecto("2024-10-03");
+        proyecto2.setFc_proyecto(LocalDate.now());
         proyecto2.setDescripcion("Descripcion 2");
         proyecto2.setEsborrador("0");;
         proyecto2.setDocumento_adjunto("http://www.google.com");
@@ -69,7 +67,7 @@ public class ProyectoServiceTest {
         Proyecto proyecto3 = new Proyecto();
         proyecto3.setTitulo("Titulo 3");
         proyecto3.setEstado("");
-        proyecto3.setFc_proyecto("2024-09-29");
+        proyecto3.setFc_proyecto(LocalDate.now());
         proyecto3.setDescripcion("Descripcion 3");
         proyecto3.setEsborrador("0");
         proyecto3.setDocumento_adjunto("http://www.google.com");
