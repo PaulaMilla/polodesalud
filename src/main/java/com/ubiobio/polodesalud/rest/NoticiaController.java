@@ -37,6 +37,7 @@ public class NoticiaController {
     }
 
     // Buscar una noticia por su ID
+    @ResponseBody
     @GetMapping("/{id}")
     public NoticiaDTO buscarNoticiaPorId(@PathVariable Integer id) {
         Optional<NoticiaDTO> noticiaDTO = noticiaService.buscarPorId(id);
@@ -55,9 +56,9 @@ public class NoticiaController {
         return "redirect:/adminPage"; // Redirigir a la misma página o a una lista de noticias
     }
 
-    @DeleteMapping("/eliminarPorTitulo/{titulo}")
-    @ResponseBody
-    public void eliminarNoticiaPorTitulo(@PathVariable String titulo) {
+    @DeleteMapping("/borrarNoticia")
+    public String eliminarNoticiaPorTitulo(@PathVariable String titulo) {
         noticiaService.eliminarPorTitulo(titulo);
+        return "adminPage";
     }
 }

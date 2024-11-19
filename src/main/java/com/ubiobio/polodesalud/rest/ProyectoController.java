@@ -19,6 +19,7 @@ public class ProyectoController {
         return proyectoService.agregarProyecto(proyectoDTO);
     }
 
+    @ResponseBody
     @GetMapping("/{id_proyecto}")
     public ProyectoDTO buscarProyectoPorId(@PathVariable Integer id_proyecto) {
         Optional<ProyectoDTO> proyectoDTO = proyectoService.buscarPorId(id_proyecto);

@@ -105,6 +105,11 @@ public class NavegationController {
         return ("formulariosuscripcion");
     }
 
+    @GetMapping("/login")
+    public String iniciarSesion(){
+        return "login";
+    }
+
     @GetMapping("/adminPage")
     public String loginCreador(){
         return ("adminPage");
@@ -116,6 +121,13 @@ public class NavegationController {
         model.addAttribute("creadores", creadorContenidoService.getAllCreadores());
         model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas());
         return "crearNoticia";
+    }
+
+    @GetMapping("borrarNoticia")
+    public String borrarNoticia(Model model) {
+        List<NoticiaDTO> noticias = noticiaService.ordenarNoticias();
+        model.addAttribute("noticias", noticias);
+        return "borrarNoticia";
     }
 
 }

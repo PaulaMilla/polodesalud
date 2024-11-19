@@ -16,7 +16,7 @@ public class CreadorContenido {
     private String contrasena;
     @Column(name = "apellido")
     private String apellido;
-    @Column(name = "correo")
+    @Column(name = "correo_electronico")
     private String correo;
 
 
