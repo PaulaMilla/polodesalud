@@ -6,30 +6,30 @@
 </head>
 <body>
 <h1>Crear Noticia</h1>
-<form th:action="@{/noticia/crearNoticia}" th:object="${noticia}" method="post">
+<form th:action="@{/admin/crearNoticia}" th:object="${noticia}" method="post">
   <!-- Título -->
   <label for="titulo">Título:</label>
-  <input type="text" id="titulo" th:field="*{titulo}" required />
+  <input type="text" id="titulo" th:field="*{noticia.titulo}" required />
   <br/>
 
   <!-- Contador de visitas -->
   <label for="contadorVisitas">Contador de Visitas:</label>
-  <input type="number" id="contadorVisitas" th:field="*{contadorVisitas}" />
+  <input type="number" id="contadorVisitas" th:field="*{noticia.contadorVisitas}" />
   <br/>
 
   <!-- Fecha de creación -->
   <label for="fcNoticias">Fecha de Creación:</label>
-  <input type="date" id="fcNoticias" th:field="*{fcNoticias}" required />
+  <input type="date" id="fcNoticias" th:field="*{noticia.fcNoticias}" required />
   <br/>
 
   <!-- Descripción -->
   <label for="descripcion">Descripción:</label>
-  <textarea id="descripcion" th:field="*{descripcion}" required></textarea>
+  <textarea id="descripcion" th:field="*{noticia.descripcion}" required></textarea>
   <br/>
 
   <!-- Estado de borrador -->
   <label for="esBorrador">Es Borrador:</label>
-  <select id="esBorrador" th:field="*{esBorrador}">
+  <select id="esBorrador" th:field="*{noticia.esBorrador}">
     <option value="SI">Sí</option>
     <option value="NO">No</option>
   </select>
@@ -37,24 +37,24 @@
 
   <!-- Enlace -->
   <label for="enlace">Enlace:</label>
-  <input type="text" id="enlace" th:field="*{enlace}" />
+  <input type="text" id="enlace" th:field="*{noticia.enlace}" />
   <br/>
 
   <!-- Documento adjunto -->
   <label for="documentoAdjunto">Documento Adjunto:</label>
-  <input type="text" id="documentoAdjunto" th:field="*{documentoAdjunto}" />
+  <input type="text" id="documentoAdjunto" th:field="*{noticia.documentoAdjunto}" />
   <br/>
 
   <!-- Creador de contenido -->
   <label for="creadorN">Creador de Contenido:</label>
-  <select id="creadorN" th:field="*{creadorN}">
+  <select id="creadorN" th:field="*{noticia.creadorN}">
     <option th:each="creador : ${creadores}" th:value="${creador.getId_user()}" th:text="${creador.getNombre()}"></option>
   </select>
   <br/>
 
   <!-- Categoría -->
   <label for="categoria">Categoría:</label>
-  <select id="categoria" th:field="*{categoria}">
+  <select id="categoria" th:field="*{noticia.categoria}">
     <option th:each="categoria : ${categorias}" th:value="${categoria.getIdCategorian()}" th:text="${categoria.getNombre()}"></option>
   </select>
   <br/>
