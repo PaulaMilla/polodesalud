@@ -1,25 +1,43 @@
 package com.ubiobio.polodesalud.rest;
+import com.ubiobio.polodesalud.model.NoticiaDTO;
 import com.ubiobio.polodesalud.repository.CreadorContenidoRepository;
 import com.ubiobio.polodesalud.model.CreadorContenido;
+import com.ubiobio.polodesalud.service.CategoriaNoticiaService;
+import com.ubiobio.polodesalud.service.CreadorContenidoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 
-@RestController
-@RequestMapping("/creador_contenido")
+@Controller
+@RequestMapping("/admin")
 public class CreadorContenidoController {
 
     private final CreadorContenidoRepository creadorContenidoRepository;
+    private final CreadorContenidoService creadorContenidoService;
+    private final CategoriaNoticiaService categoriaNoticiaService;
 
     @Autowired
-    public CreadorContenidoController(CreadorContenidoRepository CreadorContenidoRepository) {
+    public CreadorContenidoController(CreadorContenidoRepository CreadorContenidoRepository, CreadorContenidoService creadorContenidoService,CategoriaNoticiaService categoriaNoticiaService) {
         this.creadorContenidoRepository = CreadorContenidoRepository;
+        this.creadorContenidoService = creadorContenidoService;
+        this.categoriaNoticiaService = categoriaNoticiaService;
     }
 
-    @GetMapping
-    public List<CreadorContenido> listar() {
-        return (List<CreadorContenido>) creadorContenidoRepository.findAll();
+    @GetMapping("/adminPage")
+    public String loginCreador(){
+        return ("admin/adminPage");
+    }
+
+
+    @GetMapping("/crearNoticia")
+    public String mostrarFormularioCreacion(Model model) {
+        model.addAttribute("noticia", new NoticiaDTO());
+        model.addAttribute("creadores", creadorContenidoService.getAllCreadores());
+        model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas());
+        return "crearNoticia";
     }
 
     @PostMapping

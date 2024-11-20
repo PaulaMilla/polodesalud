@@ -12,7 +12,7 @@ public class CreadorContenido {
     private Integer id_user;
     @Column(name = "nombre")
     private String nombre;
-    @Column(name = "contraseña")
+    @Column(name = "contrasena")
     private String contrasena;
     @Column(name = "apellido")
     private String apellido;

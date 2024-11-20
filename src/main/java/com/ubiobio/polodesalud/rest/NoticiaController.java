@@ -1,7 +1,5 @@
 package com.ubiobio.polodesalud.rest;
 
-import com.ubiobio.polodesalud.model.CategoriaNoticia;
-import com.ubiobio.polodesalud.model.CreadorContenido;
 import com.ubiobio.polodesalud.model.NoticiaDTO;
 import com.ubiobio.polodesalud.service.CategoriaNoticiaService;
 import com.ubiobio.polodesalud.service.CreadorContenidoService;
@@ -9,10 +7,7 @@ import com.ubiobio.polodesalud.service.NoticiaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.ui.Model;
 
-import java.time.LocalDate;
-import java.util.List;
 import java.util.Optional;
 
 @Controller

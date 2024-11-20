@@ -18,16 +18,12 @@ public class NavegationController {
     private final NoticiaService noticiaService;
     private final ProfesionalService profesionalService;
     private final ProyectoService proyectoService;
-    private final CreadorContenidoService creadorContenidoService;
-    private final CategoriaNoticiaService categoriaNoticiaService;
 
     @Autowired
     public NavegationController(NoticiaService noticiaService, ProfesionalService profesionalService, ProyectoService proyectoService, CreadorContenidoService creadorContenidoService, CategoriaNoticiaService categoriaNoticiaService) {  // Constructor con Autowired
         this.noticiaService = noticiaService;
         this.profesionalService = profesionalService;
         this.proyectoService = proyectoService;
-        this.creadorContenidoService = creadorContenidoService;
-        this.categoriaNoticiaService = categoriaNoticiaService;
     }
 
     @GetMapping("/")
@@ -108,19 +104,6 @@ public class NavegationController {
     @GetMapping("/login")
     public String iniciarSesion(){
         return "login";
-    }
-
-    @GetMapping("/adminPage")
-    public String loginCreador(){
-        return ("adminPage");
-    }
-
-    @GetMapping("/crearNoticia")
-    public String mostrarFormularioCreacion(Model model) {
-        model.addAttribute("noticia", new NoticiaDTO());
-        model.addAttribute("creadores", creadorContenidoService.getAllCreadores());
-        model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas());
-        return "crearNoticia";
     }
 
     @GetMapping("borrarNoticia")
