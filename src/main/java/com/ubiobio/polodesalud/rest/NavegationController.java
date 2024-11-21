@@ -106,11 +106,4 @@ public class NavegationController {
         return "login";
     }
 
-    @GetMapping("borrarNoticia")
-    public String borrarNoticia(Model model) {
-        List<NoticiaDTO> noticias = noticiaService.ordenarNoticias();
-        model.addAttribute("noticias", noticias);
-        return "borrarNoticia";
-    }
-
 }

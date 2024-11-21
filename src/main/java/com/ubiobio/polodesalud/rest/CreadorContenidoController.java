@@ -2,6 +2,7 @@ package com.ubiobio.polodesalud.rest;
 import com.ubiobio.polodesalud.model.NoticiaDTO;
 import com.ubiobio.polodesalud.repository.CreadorContenidoRepository;
 import com.ubiobio.polodesalud.model.CreadorContenido;
+import com.ubiobio.polodesalud.service.NoticiaService;
 import com.ubiobio.polodesalud.service.CategoriaNoticiaService;
 import com.ubiobio.polodesalud.service.CreadorContenidoService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,12 +19,14 @@ public class CreadorContenidoController {
     private final CreadorContenidoRepository creadorContenidoRepository;
     private final CreadorContenidoService creadorContenidoService;
     private final CategoriaNoticiaService categoriaNoticiaService;
+    private final NoticiaService noticiaService;
 
     @Autowired
-    public CreadorContenidoController(CreadorContenidoRepository CreadorContenidoRepository, CreadorContenidoService creadorContenidoService,CategoriaNoticiaService categoriaNoticiaService) {
+    public CreadorContenidoController(CreadorContenidoRepository CreadorContenidoRepository, CreadorContenidoService creadorContenidoService,CategoriaNoticiaService categoriaNoticiaService, NoticiaService noticiaService) {
         this.creadorContenidoRepository = CreadorContenidoRepository;
         this.creadorContenidoService = creadorContenidoService;
         this.categoriaNoticiaService = categoriaNoticiaService;
+        this.noticiaService = noticiaService;
     }
 
     @GetMapping("/adminPage")
@@ -37,7 +40,7 @@ public class CreadorContenidoController {
         model.addAttribute("noticia", new NoticiaDTO());
         model.addAttribute("creadores", creadorContenidoService.getAllCreadores());
         model.addAttribute("categorias", categoriaNoticiaService.obtenerTodas());
-        return "crearNoticia";
+        return "admin/crearNoticia";
     }
 
     @PostMapping
@@ -55,4 +58,16 @@ public class CreadorContenidoController {
         creadorContenidoRepository.deleteById(id);
     }
 
+    @GetMapping("/borrarNoticia")
+    public String borrarNoticia(Model model) {
+        List<NoticiaDTO> noticias = noticiaService.ordenarNoticias();
+        model.addAttribute("noticias", noticias);
+        return "/admin/borrarNoticia";
+    }
+
+    @DeleteMapping("/borrarNoticia/{titulo}")
+    public String eliminarNoticiaPorTitulo(@PathVariable String titulo) {
+        noticiaService.eliminarPorTitulo(titulo);
+        return "redirect:/admin/adminPage";
+    }
 }

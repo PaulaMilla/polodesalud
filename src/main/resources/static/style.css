@@ -31,7 +31,7 @@ body {
 /* Fin*/
 
 .carousel-container {
-    max-width: 800px; /* Cambia este valor para ajustar el tamaño */
+    max-width: 800px;
     margin: 20px auto; /* Centra el carrusel y da un margen superior e inferior */
 }
 

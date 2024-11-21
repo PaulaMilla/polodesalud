@@ -48,12 +48,7 @@ public class NoticiaController {
     @PostMapping("/crearNoticia")
     public String guardarNoticia(@ModelAttribute("noticia") NoticiaDTO noticiaDTO) {
         noticiaService.agregarNoticia(noticiaDTO);
-        return "redirect:/adminPage"; // Redirigir a la misma página o a una lista de noticias
+        return "redirect:/admin/adminPage"; // Redirigir a la misma página o a una lista de noticias
     }
 
-    @DeleteMapping("/borrarNoticia")
-    public String eliminarNoticiaPorTitulo(@PathVariable String titulo) {
-        noticiaService.eliminarPorTitulo(titulo);
-        return "adminPage";
-    }
 }

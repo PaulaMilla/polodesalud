@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public class Noticia {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_publicacion")
     private Integer idPublicacion;
     @Column(name = "titulo")
