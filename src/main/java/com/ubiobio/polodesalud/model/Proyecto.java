@@ -21,6 +21,8 @@ public class Proyecto {
     private String esborrador;
     @Column(name = "documento_adjunto")
     private String documento_adjunto;
+    @Column(name = "enlace")
+    private String enlace;
 
     public Proyecto() {}
 
@@ -34,13 +36,14 @@ public class Proyecto {
     @JoinColumn(name = "id_creador") // Aquí se refiere a la columna en CreadorContenido
     private CreadorContenido creadorP;
 
-    public Proyecto(String estado, LocalDate fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria,CreadorContenido creadorP) {
+    public Proyecto(String estado, LocalDate fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, String enlace, CategoriaProyecto categoria,CreadorContenido creadorP) {
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
         this.descripcion = descripcion;
         this.titulo = titulo;
         this.esborrador = esborrador;
         this.documento_adjunto = documento_adjunto;
+        this.enlace = enlace;
         this.categoria = categoria;
         this.creadorP = creadorP;
     }
@@ -85,6 +88,14 @@ public class Proyecto {
 
     public void setTitulo(String titulo) {
         this.titulo = titulo;
+    }
+
+    public String getEnlace() {
+        return enlace;
+    }
+
+    public void setEnlace(String enlace) {
+        this.enlace = enlace;
     }
 
     public CreadorContenido getCreadorP() {

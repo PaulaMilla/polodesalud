@@ -29,6 +29,7 @@ public class ProyectoService {
                 proyecto.getTitulo(),
                 proyecto.getEsborrador(),
                 proyecto.getDocumento_adjunto(),
+                proyecto.getEnlace(),
                 proyecto.getCategoria(),
                 proyecto.getCreadorP()
         );
@@ -43,6 +44,7 @@ public class ProyectoService {
                 proyectoDTO.getTitulo(),
                 proyectoDTO.getEsborrador(),
                 proyectoDTO.getDocumento_adjunto(),
+                proyectoDTO.getEnlace(),
                 proyectoDTO.getCategoria(),
                 proyectoDTO.getCreadorP()
         );

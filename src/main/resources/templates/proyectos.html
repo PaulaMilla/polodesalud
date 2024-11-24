@@ -61,7 +61,12 @@
     </div>
 </nav>
 
-<h1>Proyectos del Polo de Salud Ñuble</h1>
+<ul>
+    <h2>Proyectos del Polo de Salud Ñuble</h2>
+    <p> Aquí puede ver todos los proyectos asociados al Polo de Salud Ñuble, ordenados por el estado en el que se
+    encuentran. Puede buscar un proyecto de su interés utilizando la barra de búsqueda en la esquina superior derecha. </p>
+
+
 <br>
 
 <div th:if="${query}">
@@ -71,38 +76,64 @@
 <div th:if="${proyectos.size() == 0}">
     <p>No se encontraron proyectos con el término de búsqueda.</p>
 </div>
+</ul>
 
+<ul>
 <div th:if="${proyectos.size() > 0}">
-    <ul>
-        <h2>En Planificación</h2>
-        <li th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Planificación'">
-            <h4 th:text="${proyecto.titulo}">Título del Proyecto</h4>
-            <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
-            <p>Categoría: <span th:text="${proyecto.categoria?.nombre}">Categoría</span></p>
-            <p>
-                Documento adjunto:
-                <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a>
-            </p>
-        </li>
-        <br>
-        <h2>En Progreso</h2>
-        <li th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Progreso'">
-            <h4 th:text="${proyecto.titulo}">Título del Proyecto</h4>
-            <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
-            <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría del Proyecto</span></p>
-            <p>Documento adjunto: <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a></p>
-        </li>
-        <br>
-        <h2>Finalizado</h2>
-        <li th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'Finalizado'">
-            <h4 th:text="${proyecto.titulo}">Título del Proyecto</h4>
-            <p th:text="${proyecto.descripcion}">Descripción del Proyecto</p>
-            <p>Categoría: <span th:text="${proyecto.categoria.nombre}">Categoría del Proyecto</span></p>
-            <p>Documento adjunto: <a th:href="${proyecto.documento_adjunto}" th:text="${proyecto.documento_adjunto}">Descargar</a></p>
-        </li>
-    </ul>
-</div>
+    <h4> En planificación </h4>
+    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Planificación'" class="card mb-3" style="max-width: 750px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
+                    <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
+                    <p th:text="${proyecto.descripcion}" class="card-text"> </p>
+                    <p class="card-text"> Inicio de obras: Inicios de 2026 </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
 
+    <h4> En progreso </h4>
+    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Progreso'" class="card mb-3" style="max-width: 750px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
+                    <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
+                    <p th:text="${proyecto.descripcion}" class="card-text"> </p>
+                    <p class="card-text"> Fecha estimada de termino: Otoño 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <h4> Finalizado </h4>
+    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'Finalizado'" class="card mb-3" style="max-width: 750px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
+                    <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
+                    <p th:text="${proyecto.descripcion}" class="card-text"> </p>
+                    <p class="card-text"> Terminado: 12 de diciembre de 2023 </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</ul>
 </body>
 </html>
 

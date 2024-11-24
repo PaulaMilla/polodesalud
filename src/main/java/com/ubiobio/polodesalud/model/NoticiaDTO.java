@@ -1,12 +1,17 @@
 package com.ubiobio.polodesalud.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import java.time.LocalDate;
 
 public class NoticiaDTO {
     private Integer idPublicacion;
     private String titulo;
     private Integer contadorVisitas;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private LocalDate fcNoticias;  // Fecha de creación de la noticia
+
     private String descripcion;
     private String esBorrador;
     private String enlace;

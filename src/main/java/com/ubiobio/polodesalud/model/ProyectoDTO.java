@@ -17,12 +17,13 @@ public class ProyectoDTO {
     private String esborrador;
     private String documento_adjunto;
     private CategoriaProyecto categoria;
+    private String enlace;
     private CreadorContenido creadorP;
 
     public ProyectoDTO() {
     }
 
-    public ProyectoDTO(Integer id_proyecto, String estado, LocalDate fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, CategoriaProyecto categoria, CreadorContenido creadorP) {
+    public ProyectoDTO(Integer id_proyecto, String estado, LocalDate fc_proyecto, String descripcion, String titulo, String esborrador, String documento_adjunto, String enlace, CategoriaProyecto categoria, CreadorContenido creadorP) {
         this.id_proyecto = id_proyecto;
         this.estado = estado;
         this.fc_proyecto = fc_proyecto;
@@ -30,6 +31,7 @@ public class ProyectoDTO {
         this.titulo = titulo;
         this.esborrador = esborrador;
         this.documento_adjunto = documento_adjunto;
+        this.enlace = enlace;
         this.categoria = categoria;
         this.creadorP = creadorP;
     }
@@ -89,6 +91,14 @@ public class ProyectoDTO {
 
     public void setDocumento_adjunto(String documento_adjunto) {
         this.documento_adjunto = documento_adjunto;
+    }
+
+    public String getEnlace() {
+        return enlace;
+    }
+
+    public void setEnlace(String enlace) {
+        this.enlace = enlace;
     }
 
     public CategoriaProyecto getCategoria() {
