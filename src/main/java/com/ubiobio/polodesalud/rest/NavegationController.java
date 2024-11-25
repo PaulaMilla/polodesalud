@@ -106,4 +106,9 @@ public class NavegationController {
         return "login";
     }
 
+    @GetMapping("/preguntas-frecuentes")
+    public String mostrarFAQ() {
+        return "preguntas-frecuentes";  // Asegúrate de que este nombre coincida con "noticia.html"
+    }
+
 }
