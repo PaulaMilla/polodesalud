@@ -111,4 +111,6 @@ public class NavegationController {
         return "preguntas-frecuentes";  // Asegúrate de que este nombre coincida con "noticia.html"
     }
 
+
+
 }

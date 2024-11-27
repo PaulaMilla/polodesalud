@@ -67,16 +67,18 @@
 
     <!-- Mostrar Contactos -->
     <li th:each="profesional : ${profesional}">
-        <br>
         <p th:text="${profesional.nombre}">Nombre del profesional</p>
         <p th:text="${profesional.apellido}">Apellido del profesional</p>
         <p th:text="${profesional.estudios}">Estudios del profesional</p>
-        <p th:text="${profesional.institucionTrabajo}">Institucion de trabajo del profesional</p>
+        <p th:text="${profesional.institucionTrabajo}">Institución de trabajo del profesional</p>
         <p th:text="${profesional.correo}">Correo del profesional</p>
-        <p th:text="${profesional.nroTelefonico}">Numero telefonico del profesional</p>
+        <p th:text="${profesional.nroTelefonico}">Número telefónico del profesional</p>
         <p><button onclick="">Compartir contacto</button></p>
-
     </li>
+</ul>
+
+
+</li>
 </ul>
 </body>
 <!-- Botón Volver Arriba -->
