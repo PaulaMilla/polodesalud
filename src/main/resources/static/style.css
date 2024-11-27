@@ -106,6 +106,8 @@ body {
     object-fit: cover; /* Recorta la imagen para ajustarse sin deformarse */
     border-radius: 10px; /* Bordes redondeados para un aspecto más estilizado */
 }
+
+/*Flecha para volver arriba */
 #volver-arriba {
     position: fixed; /* Fijo en la pantalla */
     bottom: 20px; /* A 20 píxeles del borde inferior */
@@ -159,7 +161,8 @@ body {
      text-decoration: none; /* Eliminar el subrayado */
      border-radius: 5px; /* Bordes redondeados */
      font-size: 16px;
-     transition: background-color 0.3s ease-in-out; /* Animación de color al pasar el ratón */
+     transition: background-color 1.3s ease-in-out; /* Animación de color al pasar el ratón */
+     margin-left: 30px; /* Añadir margen en el lado izquierdo */
  }
 
 .btn-custom:hover {
