@@ -106,3 +106,66 @@ body {
     object-fit: cover; /* Recorta la imagen para ajustarse sin deformarse */
     border-radius: 10px; /* Bordes redondeados para un aspecto más estilizado */
 }
+#volver-arriba {
+    position: fixed; /* Fijo en la pantalla */
+    bottom: 20px; /* A 20 píxeles del borde inferior */
+    right: 20px; /* A 20 píxeles del borde derecho */
+    background-color: #72ddee; /* Color de fondo */
+    color: white; /* Color del texto */
+    padding: 5px; /* Espaciado dentro del botón */
+    border-radius: 7%; /* Forma redonda */
+    text-align: center; /* Centrar el icono */
+    font-size: 30px; /* Tamaño del texto  */
+    display: none; /* Inicia oculto */
+    cursor: pointer; /* Mostrar cursor pointer al pasar el mouse */
+    text-decoration: none; /* Eliminar subrayado */
+}
+#volver-arriba:hover { background-color: #329498; /* Cambiar color al pasar el mouse */ }
+
+
+/*Estilo para el formulario*/
+{
+            background-color: #f8f9fa;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .form-title {
+            color: #007bff;
+        }
+        .btn-custom {
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+        }
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+
+ .btn-custom {
+     display: inline-block;
+     background-color: #007bff; /* Color de fondo */
+     color: white; /* Color del texto */
+     padding: 10px 20px; /* Espaciado alrededor del texto */
+     text-align: center;
+     text-decoration: none; /* Eliminar el subrayado */
+     border-radius: 5px; /* Bordes redondeados */
+     font-size: 16px;
+     transition: background-color 0.3s ease-in-out; /* Animación de color al pasar el ratón */
+ }
+
+.btn-custom:hover {
+    background-color: #0056b3; /* Cambio de color al pasar el ratón */
+    transform: scale(110%);
+}
+
+
+
