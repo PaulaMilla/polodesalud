@@ -6,6 +6,48 @@
 }
 
 
+/*barra de navegacion*/
+/* degradado */
+.navbar {
+    background: linear-gradient(90deg, #dce0e3, #4784c7);
+}
+
+/*sombra bajo la barra*/
+.navbar {
+    box-shadow: 0 4px 6px rgba(108, 63, 63, 0.1);
+}
+
+/* wiiiiiiii estilo para los enlaces de navegación */
+.navbar-nav .nav-item {
+    margin-right: 20px;
+}
+
+.navbar-nav .nav-link {
+    color: white;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+/* efecto hover para lo enlaces */
+.navbar-nav .nav-link:hover {
+    background-color: #007bff;
+    border-radius: 5px;
+}
+
+/* fondo destacado en el enlace activo */
+.navbar-nav .nav-item.active .nav-link {
+    background-color: #007bff;
+    color: white;
+}
+
+.navbar-nav .nav-item:last-child {
+    border-right: none;
+}
+
+
 body {
     background-color: #FFFFFF;
 }
