@@ -203,12 +203,12 @@ body {
      text-decoration: none; /* Eliminar el subrayado */
      border-radius: 5px; /* Bordes redondeados */
      font-size: 16px;
-     transition: background-color 1.3s ease-in-out; /* Animación de color al pasar el ratón */
+     transition: background-color 1s ease-in-out; /* Animación de color al pasar el ratón */
      margin-left: 30px; /* Añadir margen en el lado izquierdo */
  }
 
 .btn-custom:hover {
-    background-color: #0056b3; /* Cambio de color al pasar el ratón */
+    background-color: #135eb4; /* Cambio de color al pasar el ratón */
     transform: scale(110%);
 
 }
