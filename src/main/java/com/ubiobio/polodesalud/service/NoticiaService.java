@@ -65,10 +65,16 @@ public class NoticiaService {
         return convertirADTO(noticiaGuardada);
     }
 
-    // Buscar una noticia por su ID
-    public Optional<NoticiaDTO> buscarPorId(Integer id) {
-        Optional<Noticia> noticia = noticiaRepository.findById(id);
+    public Optional<NoticiaDTO> buscarPorId(Integer idPublicacion) {
+        Optional<Noticia> noticia = noticiaRepository.findById(idPublicacion);
         return noticia.map(this::convertirADTO);
+    }
+
+    public Optional<NoticiaDTO> buscarPorTitulo(String titulo) {
+        return noticiaRepository.findAll().stream()
+                .filter(noticia -> noticia.getTitulo().equalsIgnoreCase(titulo))
+                .map(this::convertirADTO)
+                .findFirst();
     }
 
     // Eliminar una noticia por su ID

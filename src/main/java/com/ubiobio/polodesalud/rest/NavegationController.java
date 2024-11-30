@@ -8,9 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Controller
@@ -53,6 +55,20 @@ public class NavegationController {
         model.addAttribute("noticias", noticias);
         model.addAttribute("query", query);  // para mostrar el valor de búsqueda en la vista
         return "noticias";
+    }
+
+    @GetMapping("/noticia/{titulo}")
+    public String mostrarDetalleNoticia(@PathVariable String titulo, Model model) {
+        // Buscar la noticia por su ID
+        Optional<NoticiaDTO> noticia = noticiaService.buscarPorTitulo(titulo);
+
+        // Si no se encuentra la noticia, puedes redirigir a una página de error o manejar la excepción.
+        if (noticia.isEmpty()) {
+            return "error"; // Página de error personalizada (puedes implementarla).
+        }
+
+        model.addAttribute("noticia", noticia.get());
+        return "detalle-noticia"; // La vista que muestra los detalles de la noticia.
     }
 
     @GetMapping("/carrera")

@@ -31,18 +31,10 @@ public class NoticiaController {
         return noticiaService.agregarNoticia(noticiaDTO);
     }
 
-    // Buscar una noticia por su ID
-    @ResponseBody
-    @GetMapping("/{id}")
-    public NoticiaDTO buscarNoticiaPorId(@PathVariable Integer id) {
-        Optional<NoticiaDTO> noticiaDTO = noticiaService.buscarPorId(id);
-        return noticiaDTO.orElse(null);
-    }
-
     // Eliminar una noticia por su ID
-    @DeleteMapping("/{id}")
-    public void eliminarNoticia(@PathVariable Integer id) {
-        noticiaService.eliminarNoticia(id);
+    @DeleteMapping("/{idPublicacion}")
+    public void eliminarNoticia(@PathVariable Integer idPublicacion) {
+        noticiaService.eliminarNoticia(idPublicacion);
     }
 
     @PostMapping("/crearNoticia")
