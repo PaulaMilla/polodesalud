@@ -72,27 +72,28 @@
     <p>No se encontraron noticias con el término de búsqueda.</p>
 </div>
 
-
-
-    <ul>
-        <div class="container mt-4 jojo">
-            <div class ="row">
-                <div th:each="noticia : ${noticias}" class="col-md-3 mb-3">
-                    <div class="card">
-                        <img th:src="${noticia.enlace}" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 th:text="${noticia.titulo}" class="card-title"></h5>
-                            <p th:text="${noticia.descripcion}" class="card-text"></p>
-                            <a th:href="@{/noticia/{titulo}(titulo=${noticia.titulo})}" class="btn btn-primary">Ver más</a>
-                            <div class="card-footer text-muted">
-                                <h6 th:text="${noticia.fcNoticias}" ></h6>
-                            </div>
+<ul>
+    <div class="container mt-4 jojo">
+        <div class ="row">
+            <div th:each="noticia : ${noticias}" class="col-md-3 mb-3">
+                <div class="card">
+                    <img th:src="${noticia.enlace}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 th:text="${noticia.titulo}" class="card-title"></h5>
+                        <p th:text="${noticia.descripcion}" class="card-text"></p>
+                        <a th:href="@{/noticia/{titulo}(titulo=${noticia.titulo})}" class="btn btn-primary">Ver más</a>
+                        <div class="card-footer text-muted">
+                            <h6 th:text="${noticia.fcNoticias}" ></h6>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </ul>
+    </div>
+</ul>
+
+</body>
+</html>
 
 
 <!-- Botón Volver Arriba -->
