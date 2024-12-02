@@ -1,40 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Acerca de nosotros</title>
-</head>
-<body>
-<a href="/">Ir al inicio</a>
-</body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Misión y Visión de la Empresa</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mission-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
 
-
-
-
-
-<!-- Botón Volver Arriba -->
-<a href="#" id="volver-arriba" title="Volver arriba"> ↑ </a>
-
-<script>
-    // Obtener el botón
-    let volverArriba = document.getElementById("volver-arriba");
-
-    // Mostrar el botón cuando se desplace hacia abajo
-    window.onscroll = function() {
-        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-            volverArriba.style.display = "block"; // Mostrar el botón
-        } else {
-            volverArriba.style.display = "none"; // Ocultar el botón
+            margin-left: 60px;
         }
-    };
+        .mission-section, .vision-section {
+            display: flex;
+            align-items: center;
+            margin-top: 50px;
+        }  .mission-text, .vision-text {
+            margin-left: 30px;
+            margin-right: 30px;
+        }
+        p {text-align: justify}
 
-    // Desplazarse suavemente hacia arriba cuando el usuario haga clic
-    volverArriba.onclick = function(e) {
-        e.preventDefault(); // Prevenir el comportamiento predeterminado
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth" // Desplazamiento suave
-        });
-    };
-</script>
+    </style>
+</head>
+
+<body>
+<nav class="navbar bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="https://dgce.ubiobio.cl/img/descargas/escudo/d/escudo-color-gradiente.png" alt="Bootstrap" width="90" height="68">
+        </a>
+    </div>
+</nav>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/noticia">Noticias</a>
+                </li>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/proyecto">Proyectos</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="/carrera" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Carreras
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Sede_Chillan/47/">Medicina</a></li>
+                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/22/Enfermeria/">Enfermeria</a></li>
+                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/25/Nutricion_y_Dietetica/">Nutrición y Dietética</a></li>
+                        <li><a class="dropdown-item" href="https://formacioncontinua.ubiobio.cl/">Postgrados</a></li>
+                    </ul>
+                </li>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contacto">Contacto</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about-us">Acerca de nosotros</a>
+                </li>
+
+            </ul>
+
+
+
+
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <!-- Sección Acerca de Nosotros -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="font-weight-bold text-center">Acerca de Nosotros</h2>
+            <p class="mt-4">El Polo de Salud de Ñuble, impulsado por la Universidad del Bío-Bío en conjunto con el Gobierno Regional, representa una apuesta estratégica para transformar la salud y la formación médica en la región. Este proyecto integral responde a las necesidades demográficas, sociales y culturales de Ñuble, enfocándose en ofrecer formación de excelencia, fomentar la investigación médica y científica, y abordar los grandes desafíos del sistema de salud regional y nacional.
+
+                Con una sólida infraestructura, equipamiento avanzado y una mirada innovadora que incluye salud digital, el Polo de Salud contará con un Centro de Simulación de vanguardia, un Centro Epidemiológico y carreras clave como Medicina y Química y Farmacia. Estas iniciativas buscan no solo formar profesionales altamente capacitados, sino también reducir las brechas en la atención de salud y mejorar la calidad de vida de la población.
+
+                En colaboración con actores clave, como el Colegio Médico, el Polo de Salud dialoga con las demandas actuales del sistema de salud y se consolida como un proyecto pionero en la región, orientado a fortalecer la atención sanitaria y el bienestar de la comunidad.</p>
+        </div>
+    </div>
+
+    <!-- Sección Misión -->
+    <div class="mission-section">
+        <div class="col-md-6">
+            <img src="https://i.imgur.com/pa6LQ46.png" alt="Imagen de Misión" class="mission-image">
+        </div>
+        <div class="col-md-6 mission-text">
+            <h2 class="font-weight-bold">Nuestra Misión</h2>
+            <p>Contribuir al desarrollo de la Región de Ñuble y del país, formando profesionales de excelencia, comprometidos con los desafíos de su entorno. Impulsamos la investigación, la innovación y la vinculación con el medio, promoviendo soluciones científicas y tecnológicas que mejoren la calidad de vida y el bienestar social. Como universidad pública y estatal, asumimos el compromiso de atender las demandas de nuestra sociedad, respondiendo con responsabilidad, calidad y una visión transformadora a las aspiraciones de las comunidades que nos rodean.</p>
+        </div>
+    </div>
+
+    <!-- Sección Visión -->
+    <div class="vision-section">
+        <div class="col-md-6 vision-text">
+            <h2 class="font-weight-bold">Nuestra Visión</h2>
+            <p>Ser reconocidos como un referente en la formación de profesionales integrales, la generación de conocimiento y la innovación científica y tecnológica, promoviendo el desarrollo sostenible y el bienestar social en la Región de Ñuble y en todo el país. Aspiramos a consolidarnos como un polo de excelencia en salud y educación, en estrecha colaboración con nuestra comunidad, para transformar vidas y contribuir a una sociedad más equitativa y saludable.</p>
+        </div>
+        <div class="col-md-6">
+            <img src="https://i.imgur.com/UyAmQMs.png" alt="Imagen de Visión" class="mission-image">
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
 </html>
