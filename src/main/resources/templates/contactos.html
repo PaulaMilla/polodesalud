@@ -57,28 +57,30 @@
                 </li>
 
             </ul>
-            <form class="d-flex" role="search" action="/noticia/buscar" method="get">
-                <input class="form-control me-2" type="search" name="query" placeholder="Buscar noticias" aria-label="Buscar">
-                <button class="btn btn-outline-success" type="submit">Buscar</button>
-            </form>
+
         </div>
     </div>
 </nav>
-<a href="/">Ir al inicio</a>
 <h1>Lista de Profesionales</h1>
-<ul>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4 mb-2" th:each="profesional : ${profesional}">
+            <div class="card mb-4">
+                <img th:src="${profesional.fotoPerfil}" class="card-img-top" alt="Foto del profesional">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${profesional.nombre} + ' ' + ${profesional.apellido}">Nombre del profesional</h5>
+                    <p class="card-text"><strong>Estudios: </strong><span th:text="${profesional.estudios}">Estudios del profesional</span></p>
+                    <p class="card-text"><strong>Institución de trabajo: </strong><span th:text="${profesional.institucionTrabajo}">Institución de trabajo del profesional</span></p>
+                    <p class="card-text"><strong>Correo: </strong><span th:text="${profesional.correo}">Correo del profesional</span></p>
+                    <p class="card-text"><strong>Número telefónico: </strong><span th:text="${profesional.nroTelefonico}">Número telefónico del profesional</span></p>
+                    <button class="btn btn-primary" onclick="">Compartir contacto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-    <!-- Mostrar Contactos -->
-    <li th:each="profesional : ${profesional}">
-        <p th:text="${profesional.nombre}">Nombre del profesional</p>
-        <p th:text="${profesional.apellido}">Apellido del profesional</p>
-        <p th:text="${profesional.estudios}">Estudios del profesional</p>
-        <p th:text="${profesional.institucionTrabajo}">Institución de trabajo del profesional</p>
-        <p th:text="${profesional.correo}">Correo del profesional</p>
-        <p th:text="${profesional.nroTelefonico}">Número telefónico del profesional</p>
-        <p><button onclick="">Compartir contacto</button></p>
-    </li>
-</ul>
+
 
 
 </li>
