@@ -1,3 +1,4 @@
+
 *{
     margin: 0;
     padding: 0;
@@ -58,6 +59,41 @@ body {
     margin: 50px;
 }
 
+.titulo-proyectos {
+    margin-top: 30px; /* Añade el margen superior que desees */
+}
+/* Estilo footer */
+
+footer {
+    background: linear-gradient(90deg, #dce0e3, #4784c7);
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+/* Estilo para los elementos del footer */
+.footer-nav .footer-item {
+    margin-right: 20px; /* Espacio entre los elementos del footer */
+}
+
+.footer-nav .footer-link {
+    color: white; /* Color del texto */
+    font-size: 1.1rem; /* Tamaño del texto */
+
+    font-weight: bold; /* Negrita */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra para el texto */
+    transition: background-color 0.3s ease; /* Transición suave del color de fondo */
+}
+
+/* Sección de Copyright en el Footer */
+.footer-copyright {
+    background-color: rgba(0, 0, 0, 0.05); /* Color de fondo para la sección de copyright */
+    padding: 10px 0; /* Espaciado */
+    color: white; /* Color del texto */
+}
+/* Fin footer */
 
  .card {
      height: 100%;
@@ -184,36 +220,21 @@ body {
         .form-title {
             color: #007bff;
         }
-        .btn-custom {
-            background-color: #007bff;
-            color: white;
-            border-radius: 5px;
-        }
-        .btn-custom:hover {
-            background-color: #0056b3;
-        }
+
+
         .form-label {
             font-weight: bold;
         }
 
- .btn-custom {
-     display: inline-block;
-     background-color: #007bff; /* Color de fondo */
-     color: white; /* Color del texto */
-     padding: 10px 20px; /* Espaciado alrededor del texto */
-     text-align: center;
-     text-decoration: none; /* Eliminar el subrayado */
-     border-radius: 5px; /* Bordes redondeados */
-     font-size: 16px;
-     transition: background-color 1s ease-in-out; /* Animación de color al pasar el ratón */
-     margin-left: 30px; /* Añadir margen en el lado izquierdo */
- }
+        .btn-custom {
+            transition: color 0.3s ease;
+            color: white;
+        }
 
-.btn-custom:hover {
-    background-color: #135eb4; /* Cambio de color al pasar el ratón */
-    transform: scale(110%);
-
-}
+        .btn-custom:hover {
+            text-decoration: underline;
+            color: white;
+        }
 
 
 

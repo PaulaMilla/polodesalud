@@ -14,3 +14,6 @@ function disminuirLetra() {
     var currentSize = parseFloat(window.getComputedStyle(document.body).fontSize);
     document.body.style.fontSize = (currentSize / 1.2) + 'px'; // Disminuye el tamaño de la letra en un 20%
 }
+import { Ripple, initMDB } from "mdb-ui-kit";
+
+initMDB({ Ripple });

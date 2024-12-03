@@ -51,9 +51,6 @@
                     <a class="nav-link" href="/contacto">Contacto</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/preguntas-frecuentes">FAQS</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link" href="/about-us">Acerca de nosotros</a>
                 </li>
 
@@ -77,7 +74,7 @@
 
 <ul>
     <div class="container mt-4 jojo">
-        <div class="row">
+        <div class ="row">
             <div th:each="noticia : ${noticias}" class="col-md-3 mb-3">
                 <div class="card">
                     <img th:src="${noticia.enlace}" class="card-img-top" alt="...">
@@ -91,7 +88,6 @@
         </div>
     </div>
 </ul>
-
 
 </body>
 </html>
