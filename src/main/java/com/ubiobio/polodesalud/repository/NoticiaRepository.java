@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface NoticiaRepository extends JpaRepository<Noticia, Integer> {
@@ -20,4 +21,6 @@ public interface NoticiaRepository extends JpaRepository<Noticia, Integer> {
 
     @Query("from Noticia n order by n.fcNoticias desc")
     List<Noticia> listarPorOrden();
+
+    Optional<Noticia> findByTitulo(String titulo);
 }

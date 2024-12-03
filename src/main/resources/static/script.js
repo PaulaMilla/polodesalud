@@ -1,26 +1,16 @@
 
-    var classes = ["f0", "f1", "f2", "f3", "f4"];
-    var classIndex = 2;
-    document.getElementById('aumentar').addEventListener('click', function() {
-        let previousClass = classIndex;
-        classIndex++;
-        classIndex = (classIndex == classes.length) ? classes.length - 1 : classIndex;
-        changeClass(previousClass, classIndex);
-    });
-    document.getElementById('disminuir').addEventListener('click', function () {
-        let previousClass = classIndex;
-        classIndex--;
-        classIndex = (classIndex < 0) ? 0 : classIndex;
-        changeClass(previousClass, classIndex);
-    });
-    function changeClass(previous, next) {
-    if(previous != next) {
-        var htmlElement = document.querySelector('html')
-        htmlElement.classList.remove(classes[previous]);
-        htmlElement.classList.add(classes[next]);
-    }
+async function  fetchdatos(){
+    await fetch("http://localhost:8080/cliente_suscrito").then((data) => data.json()).then((data) => console.log(data))
 }
 
-async function  fetchdatos(){
-        await fetch("http://localhost:8080/cliente_suscrito").then((data) => data.json()).then((data) => console.log(data))
+// Función para aumentar el tamaño de la letra
+function aumentarLetra() {
+    var currentSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+    document.body.style.fontSize = (currentSize * 1.2) + 'px'; // Aumenta el tamaño de la letra en un 20%
+}
+
+// Función para disminuir el tamaño de la letra
+function disminuirLetra() {
+    var currentSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+    document.body.style.fontSize = (currentSize / 1.2) + 'px'; // Disminuye el tamaño de la letra en un 20%
 }

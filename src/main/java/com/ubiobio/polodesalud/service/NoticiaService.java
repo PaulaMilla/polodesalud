@@ -93,4 +93,20 @@ public class NoticiaService {
        return noticiaRepository.listarPorOrden().stream().map(this::convertirADTO).collect(Collectors.toList());
     }
 
+    public NoticiaDTO buscarPorTituloDTO(String titulo) {
+        Noticia noticia = noticiaRepository.findByTitulo(titulo)
+                .orElseThrow(() -> new RuntimeException("No se encontró una noticia con el título: " + titulo));
+        return convertirADTO(noticia);
+    }
+
+    public void actualizarNoticia(String titulo, NoticiaDTO noticiaDTO) {
+        Noticia noticia = noticiaRepository.findByTitulo(titulo)
+                .orElseThrow(() -> new RuntimeException("Noticia no encontrada"));
+        noticia.setTitulo(noticiaDTO.getTitulo());
+        noticia.setFcNoticias(noticiaDTO.getFcNoticias());
+        noticia.setDescripcion(noticiaDTO.getDescripcion());
+        noticia.setEsBorrador(noticiaDTO.getEsBorrador());
+        noticia.setEnlace(noticiaDTO.getEnlace());
+        noticiaRepository.save(noticia);
+    }
 }

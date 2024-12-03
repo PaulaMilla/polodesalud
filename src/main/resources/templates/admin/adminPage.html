@@ -1,66 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>admin</title>
+    <title>Panel de Administración</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="@{/style.css}">
+    <style>
+        /* Personalización del navbar */
+        .navbar {
+            background-color: #e3f2fd;
+        }
+        .navbar-nav .nav-link {
+            font-size: 1.2rem;
+            padding: 12px 20px;
+        }
+
+        /* Personalización del encabezado */
+        .titulo {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* Agregar sombra y margen a los contenedores */
+        .container-fluid, .content {
+            margin-top: 30px;
+        }
+
+        .content {
+            padding: 20px;
+            background-color: #f7f9fc;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-logout {
+            background-color: #ff4d4d;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .btn-logout:hover {
+            background-color: #e60000;
+        }
+
+        .card-header {
+            background-color: #e3f2fd;
+            border-bottom: 1px solid #007bff;
+        }
+
+        .card-body {
+            background-color: white;
+        }
+
+    </style>
 </head>
 <body>
-    <header>
-      <h1 class="titulo">Página de Administración</h1>
-    </header>
 
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#"></a>
-
-        <div class="collapse navbar-collapse" href="#" role="button" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-            <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Noticia
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="/admin/crearNoticia">Crear</a></li>
-              <li><a class="dropdown-item" href="#">Actualizar</a></li>
-              <li><a class="dropdown-item" href="/admin/borrarNoticia">Borrar</a></li>
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Admin Panel</a>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/adminNoticias">Gestor de Noticias</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/adminProyectos">Gestor de Proyectos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Gestor de Profesionales</a>
+                </li>
             </ul>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Proyecto
-              </a>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Crear</a></li>
-                <li><a class="dropdown-item" href="#">Actualizar</a></li>
-                <li><a class="dropdown-item" href="#">Borrar</a></li>
-              </ul>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Profesional
-              </a>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Crear</a></li>
-                <li><a class="dropdown-item" href="#">Actualizar</a></li>
-                <li><a class="dropdown-item" href="#">Borrar</a></li>
-              </ul>
-            </li>
-          </ul>
             <form th:action="@{/logout}" method="post" class="d-inline">
-                <button class="btn btn-primary me-2" type="submit">Salir</button>
+                <button class="btn btn-logout me-2" type="submit">Salir</button>
             </form>
         </div>
-      </div>
-    </nav>
+    </div>
+</nav>
 
+<!-- Título de la página -->
+<header style="margin-top: 50px;margin-bottom: 50px;">
+    <h1 class="titulo">Página de Administración</h1>
+</header>
 
+<!-- Contenedor principal de contenido -->
+<div class="container-fluid content">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Últimas Noticias</h4>
+                </div>
+                <div class="card-body">
+                    <p>Consulta y gestiona las noticias desde aquí.</p>
+                    <a href="/admin/adminNoticias" class="btn btn-primary w-100">Ver Noticias</a>
+                </div>
+            </div>
+        </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Proyectos</h4>
+                </div>
+                <div class="card-body">
+                    <p>Administra los proyectos de la plataforma.</p>
+                    <a href="#" class="btn btn-primary w-100">Ver Proyectos</a>
+                </div>
+            </div>
+        </div>
 
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Profesionales</h4>
+                </div>
+                <div class="card-body">
+                    <p>Gestiona a los profesionales registrados.</p>
+                    <a href="#" class="btn btn-primary w-100">Ver Profesionales</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
 </body>
 </html>

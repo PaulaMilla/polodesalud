@@ -30,5 +30,11 @@ public class ProyectoController {
     public void eliminarProyecto(@PathVariable Integer id_proyecto) {
         proyectoService.eliminarProyecto(id_proyecto);
     }
+
+    @PostMapping("/crearProyecto")
+    public String crearProyecto(@ModelAttribute("proyecto") ProyectoDTO proyectoDTO) {
+        proyectoService.agregarProyecto(proyectoDTO);
+        return "redirect:/admin/adminProyectos"; // Redirige a la lista de proyectos después de guardar
+    }
 }
 

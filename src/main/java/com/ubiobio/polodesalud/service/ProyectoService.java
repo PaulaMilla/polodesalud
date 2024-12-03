@@ -1,7 +1,11 @@
 package com.ubiobio.polodesalud.service;
 
+import com.ubiobio.polodesalud.model.CategoriaProyecto;
+import com.ubiobio.polodesalud.model.CreadorContenido;
 import com.ubiobio.polodesalud.model.Proyecto;
 import com.ubiobio.polodesalud.model.ProyectoDTO;
+import com.ubiobio.polodesalud.repository.CategoriaProyectoRepository;
+import com.ubiobio.polodesalud.repository.CreadorContenidoRepository;
 import com.ubiobio.polodesalud.repository.ProyectoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,10 +17,14 @@ import java.util.stream.Collectors;
 @Service
 public class ProyectoService {
     private final ProyectoRepository proyectoRepository;
+    private final CategoriaProyectoRepository categoriaProyectoRepository;
+    private final CreadorContenidoRepository creadorContenidoRepository;
 
     @Autowired
-    public ProyectoService(ProyectoRepository proyectoRepository) {
+    public ProyectoService(ProyectoRepository proyectoRepository, CategoriaProyectoRepository categoriaProyectoRepository, CreadorContenidoRepository creadorContenidoRepository) {
         this.proyectoRepository = proyectoRepository;
+        this.categoriaProyectoRepository = categoriaProyectoRepository;
+        this.creadorContenidoRepository = creadorContenidoRepository;
     }
 
     // Convertir entidad a DTO
@@ -69,6 +77,30 @@ public class ProyectoService {
 
     public void eliminarProyecto(Integer id) {
         proyectoRepository.deleteById(id);
+    }
+
+    public ProyectoDTO buscarPorTituloDTO(String titulo) {
+        Proyecto proyecto = proyectoRepository.findByTitulo(titulo)
+                .orElseThrow(() -> new RuntimeException("No se encontró un proyecto con el título: " + titulo));
+        return convertirADTO(proyecto);
+    }
+
+    public void actualizarProyecto(String titulo, ProyectoDTO proyectoDTO) {
+        Proyecto proyecto = proyectoRepository.findByTitulo(titulo)
+                .orElseThrow(() -> new RuntimeException("Proyecto no encontrada"));
+        proyecto.setTitulo(proyectoDTO.getTitulo());
+        proyecto.setFc_proyecto(proyectoDTO.getFc_proyecto());
+        proyecto.setDescripcion(proyectoDTO.getDescripcion());
+        proyecto.setEstado(proyectoDTO.getEstado());
+        proyecto.setEnlace(proyectoDTO.getEnlace());
+        proyectoRepository.save(proyecto);
+    }
+
+    public void eliminarPorTitulo(String titulo) {
+        Optional<Proyecto> proyecto = proyectoRepository.findByTitulo(titulo);
+        if (proyecto.isPresent()) {
+            proyectoRepository.eliminarPorTitulo(titulo);
+        }
     }
 }
 

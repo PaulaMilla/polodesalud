@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Proyecto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Editar Proyecto</h1>
+
+    <!-- Formulario para editar proyecto -->
+    <form th:action="@{'/admin/actualizarProyecto/' + ${proyecto.titulo}}" method="post">
+        <input type="hidden" name="_method" value="put"/>
+
+        <!-- Título -->
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input type="text" class="form-control" id="titulo" name="titulo"
+                   th:value="${proyecto.titulo}" required>
+        </div>
+
+        <!-- Fecha del proyecto -->
+        <div class="mb-3">
+            <label for="fc_proyecto" class="form-label">Fecha del Proyecto</label>
+            <input type="date" class="form-control" id="fc_proyecto" name="fc_proyecto"
+                   th:value="${proyecto.fc_proyecto}" required>
+        </div>
+
+        <!-- Descripción -->
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required
+                      th:text="${proyecto.descripcion}"></textarea>
+        </div>
+
+        <!-- Estado -->
+        <div class="mb-3">
+            <label for="estado" class="form-label">Estado</label>
+            <input type="text" class="form-control" id="estado" name="estado"
+                   th:value="${proyecto.estado}" required>
+        </div>
+
+        <!-- Es borrador -->
+        <div class="mb-3">
+            <label for="esborrador" class="form-label">¿Es Borrador?</label>
+            <select class="form-select" id="esborrador" name="esborrador">
+                <option th:value="true" th:selected="${proyecto.esborrador == 'true'}">Sí</option>
+                <option th:value="false" th:selected="${proyecto.esborrador == 'false'}">No</option>
+            </select>
+        </div>
+
+        <!-- Documento adjunto -->
+        <div class="mb-3">
+            <label for="documento_adjunto" class="form-label">Documento Adjunto</label>
+            <input type="text" class="form-control" id="documento_adjunto" name="documento_adjunto"
+                   th:value="${proyecto.documento_adjunto}">
+        </div>
+
+        <!-- Enlace -->
+        <div class="mb-3">
+            <label for="enlace" class="form-label">Enlace</label>
+            <input type="url" class="form-control" id="enlace" name="enlace"
+                   th:value="${proyecto.enlace}">
+        </div>
+
+        <!-- Categoría -->
+        <div class="mb-3">
+            <label for="categoria" class="form-label">Categoría</label>
+            <input type="text" class="form-control" id="categoria" name="categoria.nombre"
+                   th:value="${proyecto.categoria.nombre}" required>
+        </div>
+
+        <!-- Botón de guardar -->
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Guardar cambios</button>
+            <a href="/admin/adminProyectos" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
