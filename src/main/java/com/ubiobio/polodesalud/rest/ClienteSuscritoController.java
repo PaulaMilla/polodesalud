@@ -25,22 +25,16 @@ public class ClienteSuscritoController {
         return clienteSuscritoService.listarTodos();
     }
 
-    // Agregar un nuevo cliente suscrito
-    @PostMapping
-    public ClienteSuscritoDTO agregarClienteSuscrito(@RequestBody ClienteSuscritoDTO clienteSuscritoDTO) {
-        return clienteSuscritoService.agregarClienteSuscrito(clienteSuscritoDTO);
-    }
-
     // Buscar un cliente suscrito por su ID
     @GetMapping("/{id_user}")
-    public ClienteSuscritoDTO buscarClienteSuscritoPorId(@PathVariable Long id_user) {
+    public ClienteSuscritoDTO buscarClienteSuscritoPorId(@PathVariable Integer id_user) {
         Optional<ClienteSuscritoDTO> clienteSuscritoDTO = clienteSuscritoService.buscarPorId(id_user);
         return clienteSuscritoDTO.orElse(null); // Maneja el caso de que no se encuentre
     }
 
     // Eliminar un cliente suscrito por su ID
     @DeleteMapping("/{id_user}")
-    public void eliminarClienteSuscrito(@PathVariable Long id_user) {
+    public void eliminarClienteSuscrito(@PathVariable Integer id_user) {
         clienteSuscritoService.eliminarClienteSuscrito(id_user);
     }
 }

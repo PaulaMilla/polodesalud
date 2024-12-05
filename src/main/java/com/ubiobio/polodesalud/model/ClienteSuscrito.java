@@ -8,7 +8,7 @@ import java.util.List;
 @Entity
 public class ClienteSuscrito {
     @Id
-    @GeneratedValue(strategy= GenerationType.AUTO)
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
     @Column(name = "id_cliente")
     private Integer id_user;
     @Column(name = "nombre")
