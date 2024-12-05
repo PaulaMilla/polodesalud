@@ -89,7 +89,7 @@
 <!-- Formulario de registro -->
 <div class="form-container">
   <h1>Regístrate para obtener acceso</h1>
-  <form action="RegistroServlet" method="post">
+  <form th:action="@{/suscribir}" method="post">
     <div class="mb-3">
       <label for="nombre" class="form-label">Nombre:</label>
       <input type="text" id="nombre" name="nombre" class="form-control" required>
@@ -101,13 +101,8 @@
     </div>
 
     <div class="mb-3">
-      <label for="email" class="form-label">Correo electrónico:</label>
-      <input type="email" id="email" name="email" class="form-control" required>
-    </div>
-
-    <div class="mb-3">
-      <label for="contraseña" class="form-label">Contraseña:</label>
-      <input type="password" id="contraseña" name="contraseña" class="form-control" required>
+      <label for="correo" class="form-label">Correo electrónico:</label>
+      <input type="correo" id="correo" name="correo" class="form-control" required>
     </div>
 
     <button type="submit" class="btn btn-custom w-100">Registrarse</button>
