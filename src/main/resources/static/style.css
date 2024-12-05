@@ -187,6 +187,13 @@ footer {
     border-radius: 10px; /* Bordes redondeados para un aspecto más estilizado */
 }
 
+/* Estilo HTML proyecto*/
+ .titulo-proyectos {
+     margin-top: 20px; /* Ajusta el valor según el margen que prefieras */
+ }
+
+
+/* Fin Estilo HTML proyecto*/
 /*Flecha para volver arriba */
 #volver-arriba {
     position: fixed; /* Fijo en la pantalla */

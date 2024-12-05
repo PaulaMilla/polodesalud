@@ -51,6 +51,9 @@
                     <a class="nav-link" href="/contacto">Contacto</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="/preguntas-frecuentes">FAQS</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="/about-us">Acerca de nosotros</a>
                 </li>
 
@@ -64,7 +67,7 @@
 </nav>
 
 <ul>
-    <h2>Proyectos del Polo de Salud Ñuble</h2>
+    <h2 class="titulo-proyectos">Proyectos del Polo de Salud Ñuble</h2>
     <p> Aquí puede ver todos los proyectos asociados al Polo de Salud Ñuble, ordenados por el estado en el que se
     encuentran. Puede buscar un proyecto de su interés utilizando la barra de búsqueda en la esquina superior derecha. </p>
 
@@ -81,60 +84,55 @@
 </ul>
 
 <ul>
-<div th:if="${proyectos.size() > 0}">
-    <h4> En planificación </h4>
-    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Planificación'" class="card mb-3" style="max-width: 750px;">
-        <div class="row g-0">
+    <div th:if="${proyectos.size() > 0}">
+        <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Planificación'" class="card mb-3 position-relative d-flex flex-row" style="max-width: 750px;">
             <div class="col-md-4">
                 <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
             </div>
-            <div class="col-md-8">
+            <div class="col-md-8 d-flex align-items-center">
                 <div class="card-body">
                     <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
                     <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
-                    <p th:text="${proyecto.descripcion}" class="card-text"> </p>
-                    <p class="card-text"> Inicio de obras: Inicios de 2026 </p>
+                    <p th:text="${proyecto.descripcion}" class="card-text"></p>
+                    <p class="card-text">Inicio de obras: Inicios de 2026</p>
                 </div>
             </div>
+            <span class="badge position-absolute" style="background-color: #007bff; color: white; color: white; padding: 10px; border-radius: 5px; font-weight: bold; bottom: 10px; right: 10px;">En planificación</span>
         </div>
-    </div>
-    <br>
 
-    <h4> En progreso </h4>
-    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Progreso'" class="card mb-3" style="max-width: 750px;">
-        <div class="row g-0">
+        <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'En Progreso'" class="card mb-3 position-relative d-flex flex-row" style="max-width: 750px;">
             <div class="col-md-4">
                 <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
             </div>
-            <div class="col-md-8">
+            <div class="col-md-8 d-flex align-items-center">
                 <div class="card-body">
                     <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
                     <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
-                    <p th:text="${proyecto.descripcion}" class="card-text"> </p>
-                    <p class="card-text"> Fecha estimada de termino: Otoño 2025</p>
+                    <p th:text="${proyecto.descripcion}" class="card-text"></p>
+                    <p class="card-text">Fecha estimada de termino: Otoño 2025</p>
                 </div>
             </div>
+            <span class="badge position-absolute" style="background-color: #28a745; color: white; padding: 10px; border-radius: 5px; font-weight: bold; bottom: 10px; right: 10px;">En progreso</span>
         </div>
     </div>
-    <br>
 
-    <h4> Finalizado </h4>
-    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'Finalizado'" class="card mb-3" style="max-width: 750px;">
-        <div class="row g-0">
-            <div class="col-md-4">
-                <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
-            </div>
-            <div class="col-md-8">
-                <div class="card-body">
-                    <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
-                    <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
-                    <p th:text="${proyecto.descripcion}" class="card-text"> </p>
-                    <p class="card-text"> Terminado: 12 de diciembre de 2023 </p>
-                </div>
+    <div th:each="proyecto : ${proyectos}" th:if="${proyecto.estado} == 'Finalizado'" class="card mb-3 position-relative d-flex flex-row" style="max-width: 750px;">
+        <div class="col-md-4">
+            <img th:src="${proyecto.enlace}" class="img-fluid rounded-start" alt="...">
+        </div>
+        <div class="col-md-8 d-flex align-items-center">
+            <div class="card-body">
+                <h5 th:text="${proyecto.titulo}" class="card-title">Card title</h5>
+                <p class="card-text"><small th:text="${proyecto.categoria?.nombre}" class="text-muted"></small></p>
+                <p th:text="${proyecto.descripcion}" class="card-text"></p>
+                <p class="card-text">Terminado: 12 de diciembre de 2023</p>
             </div>
         </div>
+        <span class="badge position-absolute" style="background-color: #dc3545; color: white; padding: 10px; border-radius: 5px; font-weight: bold; bottom: 10px; right: 10px;">Finalizado</span>
     </div>
-</div>
+
+
+
 </ul>
 <footer class="text-center footer-nav">
     <a href="/formulariosuscripcion" class="btn-custom">Registrarme</a>
