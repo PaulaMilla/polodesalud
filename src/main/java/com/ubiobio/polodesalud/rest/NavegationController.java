@@ -32,6 +32,8 @@ public class NavegationController {
     public String mostrarCarousel(Model model) {
         List<NoticiaDTO> todasLasNoticias = noticiaService.listarTodas();
         List<NoticiaDTO> noticias = todasLasNoticias.stream().limit(3).collect(Collectors.toList());
+        List<ProyectoDTO> proyectos = proyectoService.listarTodos();
+        model.addAttribute("proyectos", proyectos);
         model.addAttribute("noticias", noticias);
         return "index";
     }
