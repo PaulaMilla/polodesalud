@@ -51,6 +51,32 @@
             border-radius: 5px;
             background-color: rgba(255, 255, 255, 0);
         }
+
+        /* Contenedor de la cuadrícula */
+        .logo-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Ajuste automático */
+            gap: 20px; /* Espaciado entre logos */
+            justify-items: center; /* Centra los logos horizontalmente */
+            align-items: center; /* Centra los logos verticalmente */
+            padding: 20px;
+        }
+
+        /* Estilo de los logos */
+        .logo-container img {
+            width: 160px; /* Ancho uniforme */
+            height: auto; /* Mantiene la proporción de la imagen */
+            object-fit: contain; /* Ajusta la imagen dentro del tamaño definido */
+            display: block; /* Asegura que no haya espacio extra debajo de las imágenes */
+        }
+
+        /* Opcional: Agregar un fondo o estilo de contenedor */
+        .logo-container {
+            background-color: #f9f9f9; /* Fondo claro */
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
     </style>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -160,7 +186,7 @@
     <br>
     <div style="color: #dce0e3; text-align: center;">
         <h1>Instalaciones del Polo de Salud Ñuble</h1>
-        <h4>Pase el ratón por sobre cada instalación para ver más detalles</h4>
+        <h4>Pase el mouse por sobre cada instalación para ver más detalles</h4>
     </div>
     <br>
     <div class="map-container">
@@ -261,8 +287,20 @@
     };
 </script>
 
+<ul>
+    <h4>Agradecemos a nuestros colaboradores:</h4>
+</ul>
 
+<div class="logo-container">
+    <img src="https://hublognuble.cl/wp-content/uploads/2023/06/Logo-Gore-Nuble-02.png" alt="Logo 1">
+    <img src="https://media.licdn.com/dms/image/v2/D4E0BAQEwUJeqY0k7JQ/company-logo_200_200/company-logo_200_200/0/1708965338120/hospital_de_san_carlos_logo?e=2147483647&v=beta&t=4agloamJp-_PTt82B4NDkAzTytErq9aAHJefcQRPDb0" alt="Logo 2">
+    <img src="https://www.redbionova.com/wp-content/uploads/2019/05/universidad-de-magallanes-650x0-c-default.jpg" alt="Logo 3">
+    <img src="https://www.redcampussustentable.cl/wp-content/uploads/2022/07/UTALCA-PNG.png" alt="Logo 4">
+    <img src="https://i.imgur.com/ikb29uz.jpeg" alt="Logo 5">
+    <img src="https://pbs.twimg.com/profile_images/1765019367668875264/SmiQd_h7_400x400.jpg" alt="Logo 5">
+</div>
 
+<br><br>
 <footer class="text-center footer-nav">
     <a href="/formulariosuscripcion" class="btn-custom">Registrarme</a>
     <!-- Grid container -->
