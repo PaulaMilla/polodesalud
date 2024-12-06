@@ -47,20 +47,20 @@ public class ClienteSuscritoService {
     }
 
     // Agregar un nuevo cliente suscrito
-    public ClienteSuscritoDTO agregarClienteSuscrito(ClienteSuscritoDTO clienteSuscritoDTO) {
+    public Integer agregarClienteSuscrito(ClienteSuscritoDTO clienteSuscritoDTO) {
         ClienteSuscrito cliente = convertirAEntidad(clienteSuscritoDTO);
         ClienteSuscrito clienteGuardado = clienteSuscritoRepository.save(cliente);
-        return convertirADTO(clienteGuardado);
+        return clienteGuardado.getId();
     }
 
     // Buscar un cliente suscrito por su ID
-    public Optional<ClienteSuscritoDTO> buscarPorId(Long id) {
+    public Optional<ClienteSuscritoDTO> buscarPorId(Integer id) {
         Optional<ClienteSuscrito> clienteSuscrito = clienteSuscritoRepository.findById(id);
         return clienteSuscrito.map(this::convertirADTO);
     }
 
     // Eliminar un cliente suscrito por su ID
-    public void eliminarClienteSuscrito(Long id) {
+    public void eliminarClienteSuscrito(Integer id) {
         clienteSuscritoRepository.deleteById(id);
     }
 }
