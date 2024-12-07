@@ -63,9 +63,12 @@
         </div>
     </div>
 </nav>
-<h1>Lista de Profesionales</h1>
 <div class="container mt-4">
-    <div class="row">
+    <h1 style="margin-top: 50px;">Lista de Profesionales</h1>
+    <p style="font-size: 16px; color: gray; margin-top: 10px;">
+        Aquí puede ver a todos los profesionales asociados al Polo de Salud Ñuble, organizados según su área de especialización.
+    </p>
+    <div class="row mt-4">
         <div class="col-md-4 mb-2" th:each="profesional : ${profesional}">
             <div class="card mb-4">
                 <img th:src="${profesional.fotoPerfil}" class="card-img-top" alt="Foto del profesional">
@@ -81,6 +84,7 @@
         </div>
     </div>
 </div>
+
 
 
 
