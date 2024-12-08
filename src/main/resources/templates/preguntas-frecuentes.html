@@ -12,20 +12,22 @@
 </head>
 <body>
 <!-- iconos -->
-<nav class="navbar bg-body-tertiary">
-    <div class="container">
-        <a class="navbar-brand" href="/">
-            <img src="https://dgce.ubiobio.cl/img/descargas/escudo/d/escudo-color-gradiente.png" alt="Bootstrap" width="90" height="68">
-        </a>
-    </div>
-</nav>
-<!-- barra de navegación -->
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#"></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- Logo y enlace Inicio -->
+        <ul>
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="https://dgce.ubiobio.cl/img/descargas/escudo/d/escudo-color-gradiente.png"
+                     alt="Logo" width="120" height="auto" class="me-3">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </ul>
+
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
@@ -34,21 +36,20 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/noticia">Noticias</a>
                 </li>
-                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/proyecto">Proyectos</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle" href="/carrera" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
                         Carreras
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Sede_Chillan/47/">Medicina</a></li>
-                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/22/Enfermeria/">Enfermeria</a></li>
+                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/22/Enfermeria/">Enfermería</a></li>
                         <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/25/Nutricion_y_Dietetica/">Nutrición y Dietética</a></li>
                         <li><a class="dropdown-item" href="https://formacioncontinua.ubiobio.cl/">Postgrados</a></li>
                     </ul>
-                </li>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/contacto">Contacto</a>
@@ -59,9 +60,12 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/about-us">Acerca de nosotros</a>
                 </li>
-
             </ul>
 
+            <!-- Botón de iniciar sesión -->
+            <button class="btn btn-primary me-2" type="button" onclick="location.href='/login'">
+                Iniciar sesión
+            </button>
         </div>
     </div>
 </nav>
