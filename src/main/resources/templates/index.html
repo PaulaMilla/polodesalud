@@ -18,7 +18,7 @@
         .map-container {
             position: relative;
             width: 80%;
-            max-width: 600px;
+            max-width: 900px;
             margin: 0 auto;
             align-content: center;
             background-color: #0d478a;
@@ -34,7 +34,6 @@
         .info-box {
             display: none;
             position: fixed;
-            /* fixed para que sea invisible, absolute para ver las cajitas */
             background-color: rgba(0, 0, 0, 0.8);
             color: #fff;
             padding: 10px;
@@ -77,6 +76,49 @@
             border-radius: 10px;
         }
 
+        /* Estilo para el contenedor de la suscripción */
+        .newsletter-section {
+            background-color: #f0f8ff; /* Fondo claro atractivo */
+            border: 2px solid #007bff; /* Borde azul */
+            border-radius: 10px; /* Bordes redondeados */
+            padding: 20px;
+            text-align: center; /* Centra el contenido */
+            max-width: 800px;
+            margin: 40px auto; /* Centra horizontalmente */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
+        }
+
+        /* Título */
+        .newsletter-section h2 {
+            font-size: 2rem;
+            color: #007bff; /* Azul Polo de Salud */
+            margin-bottom: 15px;
+        }
+
+        /* Descripción */
+        .newsletter-section p {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Botón de suscripción */
+        .newsletter-section .subscribe-btn {
+            background-color: #007bff; /* Azul Polo de Salud */
+            color: #fff;
+            font-size: 1rem;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .newsletter-section .subscribe-btn:hover {
+            background-color: #0056b3; /* Azul más oscuro al pasar el mouse */
+        }
+
     </style>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -87,21 +129,22 @@
 </head>
 <body>
 
-<nav class="navbar bg-body-tertiary">
-    <div class="container">
-        <a class="navbar-brand" href="#">
-            <img src="https://dgce.ubiobio.cl/img/descargas/escudo/d/escudo-color-gradiente.png" alt="Bootstrap" width="90" height="68" class="ms-3">
-
-        </a>
-    </div>
-</nav>
-
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#"></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <!-- Logo y enlace Inicio -->
+        <ul>
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="https://dgce.ubiobio.cl/img/descargas/escudo/d/escudo-color-gradiente.png"
+                 alt="Logo" width="120" height="auto" class="me-3">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+        </ul>
+
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
@@ -110,22 +153,21 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/noticia">Noticias</a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="/proyecto">Proyectos</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="/carrera" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle" href="/carrera" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
                         Carreras
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Sede_Chillan/47/">Medicina</a></li>
-                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/22/Enfermeria/">Enfermeria</a></li>
+                        <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/22/Enfermeria/">Enfermería</a></li>
                         <li><a class="dropdown-item" href="https://ubiobio.cl/admision/Todas_las_Carreras/25/Nutricion_y_Dietetica/">Nutrición y Dietética</a></li>
                         <li><a class="dropdown-item" href="https://formacioncontinua.ubiobio.cl/">Postgrados</a></li>
                     </ul>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="/contacto">Contacto</a>
                 </li>
@@ -135,15 +177,17 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/about-us">Acerca de nosotros</a>
                 </li>
-
             </ul>
 
-            <button class="btn btn-primary me-2" type="button" onclick=location.href="/login">Iniciar sesión</button>
-
-
+            <!-- Botón de iniciar sesión -->
+            <button class="btn btn-primary me-2" type="button" onclick="location.href='/login'">
+                Iniciar sesión
+            </button>
         </div>
     </div>
 </nav>
+
+
 
 <div class="carousel-container">
     <div id="carouselExampleCaptions" class="carousel slide">
@@ -182,61 +226,58 @@
 
 <br><br>
 
-
-
-    <div class="map-background">
-        <br>
-        <div style="color:dimgrey; text-align: center;">
+<div style="justify-content: center">
+    <br>
+    <div style="color: dimgray; text-align: center;">
         <h1>Instalaciones del Polo de Salud Ñuble</h1>
-        </div>
-        <div style="color:gray; text-align: center;">
-            <h4>Pase el mouse por sobre cada instalación para ver más detalles</h4>
-        </div>
-        <br>
-        <div class="map-container">
-            <!-- Imagen del sector -->
-            <div style="display: flex; justify-content: center;">
-                <img src="/mapa.jpg" alt="Mapa del sector" class="map-image">
-            </div>
-            <!-- Cajas de información para instalaciones -->
-            <div th:each="proyecto : ${proyectos}">
-                <div th:if="${proyecto.titulo} == 'Edificio Escuela de Medicina'" class="info-box" id="info1">
-                    <h4 th:text="${proyecto.titulo}"></h4>
-                    <p th:text="${proyecto.descripcion}"> </p>
-                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-                </div>
-                <div th:if="${proyecto.titulo} == 'Centro de Simulación Clínica'" class="info-box" id="info2">
-                    <h4 th:text="${proyecto.titulo}"></h4>
-                    <p th:text="${proyecto.descripcion}"> </p>
-                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-                </div>
-                <div th:if="${proyecto.titulo} == 'Carrera de Química y Farmacia'" class="info-box" id="info3">
-                    <h4 th:text="${proyecto.titulo}"></h4>
-                    <p th:text="${proyecto.descripcion}"> </p>
-                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-                </div>
-                <div th:if="${proyecto.titulo} == 'Carrera de Medicina'" class="info-box" id="info4">
-                    <h4 th:text="${proyecto.titulo}"></h4>
-                    <p th:text="${proyecto.descripcion}"> </p>
-                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-                </div>
-            </div>
-            <!-- Áreas de las instalaciones en el mapa -->
-            <!-- Escuela de medicina -->
-            <div class="installation" style="top: 25%; left: 30%; width: 130px; height: 255px; transform: rotate(-68deg);"
-                 onmouseover="showInfo('info1', event)" onmouseout="hideInfo('info1')"></div>
-            <!-- Edificio 2 -->
-            <div class="installation" style="top: 10%; left: 45%; width: 55px; height: 130px; transform: rotate(-75deg);"
-                 onmouseover="showInfo('info2', event)" onmouseout="hideInfo('info2')"></div>
-            <!-- Edificio 3 -->
-            <div class="installation" style="top: 14%; left: 71%; width: 162px; height: 45px; transform: rotate(10deg);"
-                 onmouseover="showInfo('info3', event)" onmouseout="hideInfo('info3')"></div>
-
-            <div class="installation" style="top: 8%; left: 32%; width: 142px; height: 38px; transform: rotate(10deg);"
-                 onmouseover="showInfo('info4', event)" onmouseout="hideInfo('info4')"></div>
-        </div>
-        <br><br>
+        <h4>Pase el ratón por sobre cada instalación para ver más detalles</h4>
     </div>
+    <br>
+    <div class="map-container">
+        <!-- Imagen del sector -->
+        <div style="display: flex; justify-content: center;">
+            <img src="/mapa.jpg" alt="Mapa del sector" class="map-image">
+        </div>
+        <!-- Cajas de información para instalaciones -->
+        <div th:each="proyecto : ${proyectos}">
+            <div th:if="${proyecto.titulo} == 'Edificio Escuela de Medicina'" class="info-box" id="info1">
+                <h4 th:text="${proyecto.titulo}"></h4>
+                <p th:text="${proyecto.descripcion}"> </p>
+                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+            </div>
+            <div th:if="${proyecto.titulo} == 'Centro de Simulación Clínica'" class="info-box" id="info2">
+                <h4 th:text="${proyecto.titulo}"></h4>
+                <p th:text="${proyecto.descripcion}"> </p>
+                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+            </div>
+            <div th:if="${proyecto.titulo} == 'Carrera de Química y Farmacia'" class="info-box" id="info3">
+                <h4 th:text="${proyecto.titulo}"></h4>
+                <p th:text="${proyecto.descripcion}"> </p>
+                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+            </div>
+            <div th:if="${proyecto.titulo} == 'Carrera de Medicina'" class="info-box" id="info4">
+                <h4 th:text="${proyecto.titulo}"></h4>
+                <p th:text="${proyecto.descripcion}"> </p>
+                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+            </div>
+        </div>
+        <!-- Áreas de las instalaciones en el mapa -->
+        <!-- Escuela de medicina -->
+        <div class="installation" style="top: 26%; left: 32%; width: 122px; height: 285px; transform: rotate(-68deg);"
+             onmouseover="showInfo('info1', event)" onmouseout="hideInfo('info1')"></div>
+        <!-- Edificio 2 -->
+        <div class="installation" style="top: 12%; left: 44%; width: 96px; height: 170px; transform: rotate(-75deg);"
+             onmouseover="showInfo('info2', event)" onmouseout="hideInfo('info2')"></div>
+        <!-- Edificio 3 -->
+        <div class="installation" style="top: 12%; left: 65%; width: 200px; height: 65px; transform: rotate(12deg);"
+             onmouseover="showInfo('info3', event)" onmouseout="hideInfo('info3')"></div>
+
+        <div class="installation" style="top: 8%; left: 37%; width: 146px; height: 38px; transform: rotate(14deg);"
+             onmouseover="showInfo('info4', event)" onmouseout="hideInfo('info4')"></div>
+    </div>
+    <br><br>
+</div>
+
 
 
     <script>
@@ -255,7 +296,17 @@
     }
 </script>
 
-<br><br><br><br><br><br>
+<br><br><br>
+
+<!-- Sección de suscripción -->
+<div class="newsletter-section">
+    <h2>¡Mantente al tanto de las últimas novedades!</h2>
+    <p>Suscríbete a nuestro newsletter y recibe las noticias más recientes sobre el Polo de Salud Ñuble directamente en tu correo.</p>
+    <p> Recibirás un aviso cada vez que hayan nuevas noticias, novedades o proyectos. </p>
+    <a href="/formulariosuscripcion" class="subscribe-btn">Suscribirse ahora</a>
+</div>
+
+<br><br><br>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <!-- Incluye la librería MDB -->
