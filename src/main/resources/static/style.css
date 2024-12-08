@@ -32,6 +32,11 @@
     transition: background-color 0.3s ease;
 }
 
+
+ .nav-link.active {
+     color: white !important; /* Cambia el color del enlace activo a blanco */
+ }
+
 /* efecto hover para lo enlaces */
 .navbar-nav .nav-link:hover {
     background-color: #007bff;
@@ -48,6 +53,21 @@
     border-right: none;
 }
 
+
+
+.map-section {
+    text-align: center;
+
+    margin: 20px auto;
+    max-width: 1140px; /* Igual al ancho del carrusel */
+}
+
+.map-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Sombra ligera para destacar */
+}
 
 body {
     background-color: #FFFFFF;

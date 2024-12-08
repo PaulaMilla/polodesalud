@@ -182,59 +182,64 @@
 
 <br><br>
 
-<div style="background-color: #4784c7">
-    <br>
-    <div style="color: #dce0e3; text-align: center;">
+
+
+    <div class="map-background">
+        <br>
+        <div style="color:dimgrey; text-align: center;">
         <h1>Instalaciones del Polo de Salud Ñuble</h1>
-        <h4>Pase el mouse por sobre cada instalación para ver más detalles</h4>
-    </div>
-    <br>
-    <div class="map-container">
-        <!-- Imagen del sector -->
-        <div style="display: flex; justify-content: center;">
-            <img src="/mapa.jpg" alt="Mapa del sector" class="map-image">
         </div>
-        <!-- Cajas de información para instalaciones -->
-        <div th:each="proyecto : ${proyectos}">
-            <div th:if="${proyecto.titulo} == 'Edificio Escuela de Medicina'" class="info-box" id="info1">
-                <h4 th:text="${proyecto.titulo}"></h4>
-                <p th:text="${proyecto.descripcion}"> </p>
-                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-            </div>
-            <div th:if="${proyecto.titulo} == 'Centro de Simulación Clínica'" class="info-box" id="info2">
-                <h4 th:text="${proyecto.titulo}"></h4>
-                <p th:text="${proyecto.descripcion}"> </p>
-                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-            </div>
-            <div th:if="${proyecto.titulo} == 'Carrera de Química y Farmacia'" class="info-box" id="info3">
-                <h4 th:text="${proyecto.titulo}"></h4>
-                <p th:text="${proyecto.descripcion}"> </p>
-                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-            </div>
-            <div th:if="${proyecto.titulo} == 'Carrera de Medicina'" class="info-box" id="info4">
-                <h4 th:text="${proyecto.titulo}"></h4>
-                <p th:text="${proyecto.descripcion}"> </p>
-                <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
-            </div>
+        <div style="color:gray; text-align: center;">
+            <h4>Pase el mouse por sobre cada instalación para ver más detalles</h4>
         </div>
-        <!-- Áreas de las instalaciones en el mapa -->
-        <!-- Escuela de medicina -->
-        <div class="installation" style="top: 25%; left: 30%; width: 130px; height: 255px; transform: rotate(-68deg);"
-             onmouseover="showInfo('info1', event)" onmouseout="hideInfo('info1')"></div>
-        <!-- Edificio 2 -->
-        <div class="installation" style="top: 10%; left: 45%; width: 55px; height: 130px; transform: rotate(-75deg);"
-             onmouseover="showInfo('info2', event)" onmouseout="hideInfo('info2')"></div>
-        <!-- Edificio 3 -->
-        <div class="installation" style="top: 14%; left: 71%; width: 162px; height: 45px; transform: rotate(10deg);"
-             onmouseover="showInfo('info3', event)" onmouseout="hideInfo('info3')"></div>
+        <br>
+        <div class="map-container">
+            <!-- Imagen del sector -->
+            <div style="display: flex; justify-content: center;">
+                <img src="/mapa.jpg" alt="Mapa del sector" class="map-image">
+            </div>
+            <!-- Cajas de información para instalaciones -->
+            <div th:each="proyecto : ${proyectos}">
+                <div th:if="${proyecto.titulo} == 'Edificio Escuela de Medicina'" class="info-box" id="info1">
+                    <h4 th:text="${proyecto.titulo}"></h4>
+                    <p th:text="${proyecto.descripcion}"> </p>
+                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+                </div>
+                <div th:if="${proyecto.titulo} == 'Centro de Simulación Clínica'" class="info-box" id="info2">
+                    <h4 th:text="${proyecto.titulo}"></h4>
+                    <p th:text="${proyecto.descripcion}"> </p>
+                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+                </div>
+                <div th:if="${proyecto.titulo} == 'Carrera de Química y Farmacia'" class="info-box" id="info3">
+                    <h4 th:text="${proyecto.titulo}"></h4>
+                    <p th:text="${proyecto.descripcion}"> </p>
+                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+                </div>
+                <div th:if="${proyecto.titulo} == 'Carrera de Medicina'" class="info-box" id="info4">
+                    <h4 th:text="${proyecto.titulo}"></h4>
+                    <p th:text="${proyecto.descripcion}"> </p>
+                    <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
+                </div>
+            </div>
+            <!-- Áreas de las instalaciones en el mapa -->
+            <!-- Escuela de medicina -->
+            <div class="installation" style="top: 25%; left: 30%; width: 130px; height: 255px; transform: rotate(-68deg);"
+                 onmouseover="showInfo('info1', event)" onmouseout="hideInfo('info1')"></div>
+            <!-- Edificio 2 -->
+            <div class="installation" style="top: 10%; left: 45%; width: 55px; height: 130px; transform: rotate(-75deg);"
+                 onmouseover="showInfo('info2', event)" onmouseout="hideInfo('info2')"></div>
+            <!-- Edificio 3 -->
+            <div class="installation" style="top: 14%; left: 71%; width: 162px; height: 45px; transform: rotate(10deg);"
+                 onmouseover="showInfo('info3', event)" onmouseout="hideInfo('info3')"></div>
 
-        <div class="installation" style="top: 8%; left: 32%; width: 142px; height: 38px; transform: rotate(10deg);"
-             onmouseover="showInfo('info4', event)" onmouseout="hideInfo('info4')"></div>
+            <div class="installation" style="top: 8%; left: 32%; width: 142px; height: 38px; transform: rotate(10deg);"
+                 onmouseover="showInfo('info4', event)" onmouseout="hideInfo('info4')"></div>
+        </div>
+        <br><br>
     </div>
-    <br><br>
-</div>
 
-<script>
+
+    <script>
     // Muestra la caja de información al pasar el cursor
     function showInfo(infoId, event) {
         const infoBox = document.getElementById(infoId);
