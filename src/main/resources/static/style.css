@@ -142,6 +142,13 @@ footer {
     overflow: hidden;
 }
 
+.carousel-control-prev{
+    margin-bottom: 60px;
+}
+.carousel-control-next{
+    margin-bottom: 60px;
+}
+
 .slider-inner ul {
     display: flex;
     padding: 0;
