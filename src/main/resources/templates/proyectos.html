@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.3.0/mdb.min.css"/>
     <title>Proyectos</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"  th:href="@{/style.css}">
 </head>
 <body>
 <!-- iconos -->
@@ -61,10 +61,12 @@
                 </li>
             </ul>
 
-            <!-- Botón de iniciar sesión -->
-            <button class="btn btn-primary me-2" type="button" onclick="location.href='/login'">
-                Iniciar sesión
-            </button>
+            <form class="d-flex" role="search" action="/proyecto/buscar" method="get">
+                <input class="form-control me-2" type="search" name="query" placeholder="Buscar proyecto" aria-label="Buscar">
+                <button class="btn" type="submit" style="background-color: green; color: white; border: none;">
+                    Buscar
+                </button>
+            </form>
         </div>
     </div>
 </nav>
