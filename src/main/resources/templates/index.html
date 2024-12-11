@@ -206,7 +206,7 @@
                 <img th:src="${noticia.enlace}" class="d-block w-100" alt="...">
                 <div class="carousel-caption d-none d-md-block">
                     <h5 th:text="${noticia.titulo}">Título de la noticia</h5>
-                    <p th:text="${noticia.descripcion}">Descripción de la noticia</p>
+                    <p th:text="${#strings.length(noticia.descripcion) > 100 ? #strings.substring(noticia.descripcion, 0, 100) + '...' : noticia.descripcion}"></p>
                 </div>
             </div>
         </div>
@@ -244,7 +244,8 @@
     <br>
     <h2 style="color: white;font-weight: bold; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);transition: background-color 0.3s ease;">Video Institucional del Polo de Salud Ñuble</h2>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/IgGodxnvQ4g"
-            title="Video Polo de Salud Ñuble" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+            title="Video Polo de Salud Ñuble" frameborder="0" allow="accelerometer;
+            autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
     </iframe>
     <br>
     <br>
@@ -279,12 +280,12 @@
                 <p th:text="${proyecto.descripcion}"> </p>
                 <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
             </div>
-            <div th:if="${proyecto.titulo} == 'Carrera de Química y Farmacia'" class="info-box" id="info3">
+            <div th:if="${proyecto.titulo} == 'Edificio de Química y Farmacia'" class="info-box" id="info3">
                 <h4 th:text="${proyecto.titulo}"></h4>
                 <p th:text="${proyecto.descripcion}"> </p>
                 <p th:text="'Estado: ' + ${proyecto.estado}"> </p>
             </div>
-            <div th:if="${proyecto.titulo} == 'Carrera de Medicina'" class="info-box" id="info4">
+            <div th:if="${proyecto.titulo} == 'Edifico de aulas'" class="info-box" id="info4">
                 <h4 th:text="${proyecto.titulo}"></h4>
                 <p th:text="${proyecto.descripcion}"> </p>
                 <p th:text="'Estado: ' + ${proyecto.estado}"> </p>

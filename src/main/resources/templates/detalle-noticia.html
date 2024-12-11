@@ -68,11 +68,14 @@
 </nav>
 
 <div class="container mt-5 p-4 bg-light rounded shadow">
-    <h1 class="text-center mb-4" th:text="${noticia.titulo}"></h1>
+    <h1 class="text-justify mb-4" th:text="${noticia.titulo}"></h1>
     <div class="text-center mb-4">
         <img th:src="${noticia.enlace}" class="img-fluid rounded" alt="Imagen de la noticia" style="max-height: 400px; object-fit: cover;">
     </div>
-    <p class="text-justify fs-5" th:text="${noticia.descripcion}"></p>
+    <br>
+    <div style="text-align: justify;">
+        <p class="text-justify fs-5" th:text="${noticia.descripcion}"></p>
+    </div>
     <p class="text-muted">
         <strong>Fecha:</strong> <span th:text="${noticia.fcNoticias}"></span>
     </p>

@@ -95,7 +95,8 @@
                     <img th:src="${noticia.enlace}" class="card-img-top" alt="...">
                     <div class="card-body">
                         <h5 th:text="${noticia.titulo}" class="card-title"></h5>
-                        <p th:text="${noticia.descripcion}" class="card-text"></p>
+                        <p th:text="${#strings.length(noticia.descripcion) > 100 ? #strings.substring(noticia.descripcion, 0, 100) + '...' : noticia.descripcion}" class="card-text"></p>
+
                         <a th:href="@{/noticia/{titulo}(titulo=${noticia.titulo})}" class="btn btn-primary">Ver más</a>
                     </div>
                 </div>

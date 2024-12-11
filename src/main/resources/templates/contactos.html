@@ -66,14 +66,14 @@
     </div>
 </nav>
 <div class="container mt-4 mb-5">
-    <h1 style="margin-top: 50px;">Lista de Profesionales</h1>
+    <h1 style="margin-top: 50px;">Equipo del Polo de Salud Ñuble</h1>
     <p style="font-size: 16px; color: gray; margin-top: 10px;">
         Aquí puede ver a todos los profesionales asociados al Polo de Salud Ñuble, organizados según su área de especialización.
     </p>
     <div class="row mt-4">
         <div class="col-md-4 mb-2" th:each="profesional : ${profesional}">
             <div class="card mb-4">
-                <img th:src="${profesional.fotoPerfil}" class="card-img-top" alt="Foto del profesional">
+                <img th:src="${profesional.fotoPerfil}" style="width: 300px; height: 300px; object-fit: cover; border-radius: 50%; margin-left: 40px;" class="card-img-top" alt="Foto del profesional">
                 <div class="card-body">
                     <h5 class="card-title" th:text="${profesional.nombre} + ' ' + ${profesional.apellido}">Nombre del profesional</h5>
                     <p class="card-text"><strong>Estudios: </strong><span th:text="${profesional.estudios}">Estudios del profesional</span></p>
